@@ -39,6 +39,7 @@ export const guideNavigation = [
     "landing": "/methods/",
     "collapsed": true,
     "items": [
+      "methods/tiger-style",
       "methods/design-modules-around-hidden-decisions",
       "methods/spacex-five-step-build-process",
       "methods/leave-room-for-plausible-corrections",
@@ -72,6 +73,7 @@ export const guideNavigation = [
     "landing": "/references/",
     "collapsed": true,
     "items": [
+      "references/the-power-of-ten",
       "references/rational-design-process",
       "references/office-procedure-as-practical-action",
       "references/programming-as-theory-building",

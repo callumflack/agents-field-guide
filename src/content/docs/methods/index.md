@@ -4,6 +4,7 @@ description: Ways to shape work and give agents a way to check it.
 tableOfContents: false
 ---
 
+- [Tiger Style](/methods/tiger-style/). Coding style covering safety, performance, and developer experience.
 - [Design modules around hidden decisions](/methods/design-modules-around-hidden-decisions/). A module-design method adapted for agents.
 - [SpaceX five-step build process](/methods/spacex-five-step-build-process/). The sign’s five steps and notes from the article.
 - [Leave room for plausible corrections](/methods/leave-room-for-plausible-corrections/). Keep a cheap route to a plausible design correction.
