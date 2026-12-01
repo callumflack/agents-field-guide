@@ -1,0 +1,18 @@
+{
+  "reference": "karpathy-on-coding-with-agents",
+  "sources": [
+    {
+      "title": "A few random notes from claude coding quite a bit last few weeks.",
+      "author": "Andrej Karpathy",
+      "original_url": "https://x.com/karpathy/status/2015883857489522876",
+      "captured": "2026-12-01",
+      "status": "captured",
+      "file": "original.md",
+      "media_type": "text/markdown",
+      "bytes": 6595,
+      "sha256": "c9ccdcc007913f444815cf1553920a8c31656f49249f09c473d5144f51d5a058",
+      "completeness": "Original post from the existing private capture; reply captures excluded.",
+      "storage": "local"
+    }
+  ]
+}
