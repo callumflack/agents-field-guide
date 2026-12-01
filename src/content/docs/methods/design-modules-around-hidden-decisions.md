@@ -1,6 +1,7 @@
 ---
-title: Design modules around hidden decisions
+title: Design modules around hidden decisions — after David Parnas
 description: A module-design method adapted for agents.
+lastUpdated: 2026-12-01
 ---
 
 Use this when adding a capability or changing a design decision that several parts of a codebase depend on. For a local change within an established contract, work through the existing owner.

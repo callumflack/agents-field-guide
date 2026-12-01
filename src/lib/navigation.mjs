@@ -24,6 +24,7 @@ export const guideNavigation = [
     "landing": "/prompts/",
     "collapsed": true,
     "items": [
+      "prompts/find-timing-bugs",
       "prompts/ask-for-proof-of-work",
       "prompts/find-implicit-state-machines",
       {
@@ -39,21 +40,23 @@ export const guideNavigation = [
     "landing": "/methods/",
     "collapsed": true,
     "items": [
-      "methods/tiger-style",
+      "methods/investigate-a-system-before-changing-it",
+      "methods/understand-an-existing-product",
       "methods/design-modules-around-hidden-decisions",
       "methods/spacex-five-step-build-process",
       "methods/leave-room-for-plausible-corrections",
-      "methods/twelve-rules-for-agentic-coding",
-      "methods/understand-an-existing-product",
-      "methods/breadboard-to-proof",
-      "methods/prove-the-user-outcome",
-      "methods/recover-drifting-work",
       "methods/independently-valuable-steps",
-      "methods/turn-repeatable-agent-work-into-a-script",
+      "methods/tiger-style",
+      "methods/twelve-rules-for-agentic-coding",
+      "methods/prove-the-user-outcome",
+      "methods/breadboard-to-proof",
+      "methods/find-timing-bugs-with-statecharts",
       "methods/give-the-agent-a-way-to-verify",
+      "methods/recover-drifting-work",
       "methods/give-a-long-task-a-worklog",
       "methods/coordinate-work-in-codex",
       "methods/give-a-job-to-a-specialist",
+      "methods/turn-repeatable-agent-work-into-a-script",
       "methods/automate-agreed-rules"
     ]
   },

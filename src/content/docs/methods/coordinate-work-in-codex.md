@@ -1,7 +1,7 @@
 ---
-title: Coordinate work in Codex (Sol/Astra 6.2)
+title: Coordinate work in Codex (Sol/Astra 6.2) — Eric Provencher
 description: Split work across agents and chats, and keep a shared worklog.
-lastUpdated: 2026-11-23
+lastUpdated: 2026-12-01
 head:
   - tag: style
     content: |

@@ -1,7 +1,7 @@
 ---
-title: "Twelve rules for agentic coding"
+title: "Lauren Tan’s twelve rules for agentic coding"
 description: "Build trust into the codebase before scaling the loop."
-lastUpdated: 2026-11-18
+lastUpdated: 2026-12-01
 tableOfContents: false
 ---
 

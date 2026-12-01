@@ -1,7 +1,7 @@
 ---
-title: Describe how an existing product behaves
+title: Describe how an existing product behaves — Steve Ruiz
 description: Trace what people experience when a flow is interrupted.
-lastUpdated: 2026-11-16
+lastUpdated: 2026-12-01
 ---
 
 Use this when you need an outside-in account of an existing product. Describe what people see, what they can do, and what happens when they stop halfway through.

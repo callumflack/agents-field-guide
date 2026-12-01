@@ -15,4 +15,4 @@ sidebar:
 
 Preserved copy: [On the Criteria To Be Used in Decomposing Systems into Modules (HTML)](https://sources.afg.callum.website/decomposing-systems-into-modules/a62a3134245213b327baa3a704faf9d020c12450d952b01bc4cb28a811a3578b/03-parnas.html).
 
-Apply the argument to agent work with [Design modules around hidden decisions](/methods/design-modules-around-hidden-decisions/).
+Apply the argument to agent work with [Design modules around hidden decisions — after David Parnas](/methods/design-modules-around-hidden-decisions/).

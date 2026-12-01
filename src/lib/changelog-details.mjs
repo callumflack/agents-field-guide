@@ -117,25 +117,27 @@ function itemChanges(previous, current, catalogue, findNewPage) {
         description: item.description !== match.description ? item.description : undefined,
       });
     } else if (!newPage) {
-      details.push({ kind, action: 'Added', name: item.name, value: item.value });
+      details.push({ kind, action: 'Added', name: item.name, href: item.href, value: item.value });
     }
   }
-  for (const item of unmatched) details.push({ kind, action: 'Removed', name: item.name, value: item.value });
+  for (const item of unmatched) details.push({ kind, action: 'Removed', name: item.name, href: item.href, value: item.value });
   const order = pairs.flatMap(({ match }) => match ? [previous.indexOf(match)] : []);
   return { details, reordered: order.some((index, i) => index < order[i - 1]) };
 }
 
-function withoutMovedLinks(changes) {
-  const removedLinks = Map.groupBy(changes.filter(({ kind, action }) => kind === 'link' && action === 'Removed'), ({ value }) => value);
-  const movedLinks = new Set();
+function withoutMovedItems(changes) {
+  const identity = ({ kind, href, value }) => `${kind}:${kind === 'entry' && href ? href : value}`;
+  const removedItems = Map.groupBy(changes.filter(({ kind, action }) => (kind === 'link' || kind === 'entry') && action === 'Removed'), identity);
+  const movedItems = new Set();
   for (const change of changes) {
-    if (change.kind !== 'link' || change.action !== 'Added') continue;
-    const removed = removedLinks.get(change.value)?.pop();
+    if ((change.kind !== 'link' && change.kind !== 'entry') || change.action !== 'Added') continue;
+    const removed = removedItems.get(identity(change))?.pop();
     if (!removed) continue;
-    movedLinks.add(removed);
-    movedLinks.add(change);
+    movedItems.add(removed);
+    if (change.kind === 'entry' && change.value !== removed.value) change.action = 'Updated';
+    else movedItems.add(change);
   }
-  return changes.filter((change) => !movedLinks.has(change));
+  return changes.filter((change) => !movedItems.has(change));
 }
 
 function changeSentences(details) {
@@ -184,5 +186,7 @@ export function documentChanges(before, after, oldFile, file, findNewPage) {
   if (JSON.stringify(survivingSections(previous, current)) !== JSON.stringify(survivingSections(current, previous))) {
     notes.push('Reordered page sections.');
   }
-  return [...changeSentences(withoutMovedLinks(changes)), ...notes];
+  const retained = withoutMovedItems(changes);
+  if (catalogue && retained.length < changes.length) notes.push('Regrouped catalogue entries.');
+  return [...changeSentences(retained), ...notes];
 }

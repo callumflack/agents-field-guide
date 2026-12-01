@@ -221,6 +221,29 @@ test('adding a section preserves unchanged source links in the changelog', () =>
   ]);
 });
 
+test('grouping unchanged catalogue entries reports regrouping without removals or additions', () => {
+  const path = 'src/content/docs/methods/index.md';
+  const first = '- [First](/methods/first/). First method.';
+  const second = '- [Second](/methods/second/). Second method.';
+  const before = readDocument(doc('Playbooks', `${first}\n${second}`));
+  const after = readDocument(doc('Playbooks', `[Design](#design) · [Verify](#verify)\n\n## Design\n\n${second}\n\n## Verify\n\n${first}`));
+
+  assert.deepEqual(documentChanges(before, after, path, path, () => undefined), [
+    'Updated the opening text.',
+    'Regrouped catalogue entries.',
+  ]);
+});
+
+test('renaming an entry while regrouping matches its existing destination', () => {
+  const path = 'src/content/docs/methods/index.md';
+  const before = readDocument(doc('Playbooks', '- [Method](/methods/method/). A method.'));
+  const after = readDocument(doc('Playbooks', '## Design\n\n- [Method — Author](/methods/method/). A method.'));
+  assert.deepEqual(documentChanges(before, after, path, path, () => undefined), [
+    'Updated Method — Author.',
+    'Regrouped catalogue entries.',
+  ]);
+});
+
 test('the UI skills release fits in two bullets and names the distinct public updates', () => {
   const cwd = fileURLToPath(new URL('..', import.meta.url));
   const release = pageUpdates(cwd).find(({ summary }) => summary === 'Add UI skills and link the Intent specialist collection');

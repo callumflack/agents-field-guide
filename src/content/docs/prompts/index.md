@@ -5,6 +5,7 @@ description: "A glossary of prompts you can copy and reuse."
 
 ## Working with agents
 
+- [Find timing bugs in a repo](/prompts/find-timing-bugs/). A fresh-chat prompt for modeling event order and replaying failures.
 - [Ask for proof of work instead of a summary](/prompts/ask-for-proof-of-work/). Ask a worker for evidence you can inspect.
 - [Find implicit state machines with Pstack](/prompts/find-implicit-state-machines/). Model each subsystem and chart its key flows.
 - [Review untested branches](/prompts/review-untested-branches/). Decide which checks need tests and which states the types can rule out.

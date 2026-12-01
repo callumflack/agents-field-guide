@@ -1,6 +1,7 @@
 ---
 title: Take a breadboard from sketch to proof
 description: Map an upload, ask an agent to build it, and prove the result survives reopening.
+lastUpdated: 2026-12-01
 ---
 
 Use this when a flow can be interrupted and you need to know what the user will find when they come back.
@@ -65,3 +66,12 @@ I expected / what happened:
 Evidence I can share:
 I’d change:
 ```
+
+## Tools and prompts
+
+- **Map the flow:** [Breadboard skill](https://www.skills.sh/callumflack/skills/breadboard).
+- **Chart overlapping retries and completions:** [Find implicit state machines with Pstack](/prompts/find-implicit-state-machines/).
+- **Ask the agent to build and check the flow:** [Implementation prompt](#give-the-agent-this-prompt).
+- **Ask for inspectable evidence:** [Proof-of-work prompt](/prompts/ask-for-proof-of-work/).
+- **Explore a recovery flow:** [Deletion recovery breadboard](https://desktop-source-deletion.callumflack.chatgpt.site/index.html?flow=recovery).
+- **See a misleading passing check:** [Green without reading data](https://unity-testing-lessons.callumflack.chatgpt.site/#case-three).
