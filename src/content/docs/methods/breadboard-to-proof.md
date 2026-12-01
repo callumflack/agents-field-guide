@@ -11,8 +11,6 @@ I learned from Ryan Singer (@rjs) to use the breadboard as the source of truth. 
 
 To map your own workflow with an agent, use Callum Flack’s [breadboard skill](https://www.skills.sh/callumflack/skills/breadboard), published 2 Nov 2026.
 
-For a flow that crosses several packages, see how Dave Jeffery uses one JSON description to show ToDesktop’s sequences, phases, data objects, and failure paths. [ToDesktop’s visual system docs](/todesktop-visual-system-docs/).
-
 [Open Unity Surfaces’ deletion recovery breadboard](https://desktop-source-deletion.callumflack.chatgpt.site/index.html?flow=recovery). Select **Quit after the server delete, before local cleanup** to follow the story through to its native check.
 
 **Worked example.** A person uploads a file, closes the tab while it is processing, and later returns to open the result. The promise: **the same upload has exactly one usable result after reopening.**
