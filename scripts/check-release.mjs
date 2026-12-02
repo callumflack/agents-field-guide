@@ -2,8 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 import { parse, serialize } from 'parse5';
 import { cataloguePageHrefs, guidePageHref } from '../src/lib/catalogue.mjs';
-import { readDocument } from '../src/lib/changelog-details.mjs';
-import { pageUpdates } from '../src/lib/changelog.mjs';
+import { readDocument } from '../src/lib/markdown-document.mjs';
 import { categoryGroups, guideSite } from '../src/lib/navigation.mjs';
 
 const docsDirectory = 'src/content/docs/';
@@ -71,12 +70,17 @@ function releaseScope(revision, extraPages) {
       path, title: page.title, category: metadata.title,
     }));
   });
-  const [update] = pageUpdates(process.cwd(), parent, commit);
-  if (!pages.length && !update) throw new Error(`No public guide changes in ${revision}. Pass --commit or add page paths.`);
-  return { commit, pages, additions, update };
+  const notesFile = 'src/data/changelog.json';
+  const hasNotes = git('ls-tree', '--name-only', commit, '--', notesFile).trim();
+  const updates = hasNotes ? JSON.parse(git('show', `${commit}:${notesFile}`)) : [];
+  const notesChanged = git('diff', '--name-only', parent, commit, '--', notesFile).trim();
+  if (!pages.length && !notesChanged && !published.some(({ path }) => path === '/changelog/')) {
+    throw new Error(`No public guide changes in ${revision}. Pass --commit or add page paths.`);
+  }
+  return { commit, pages, additions, updates };
 }
 
-function verifyChangelog(timeline, { additions, update }) {
+function verifyChangelog(timeline, { additions, updates }) {
   const days = (timeline.childNodes ?? []).filter((node) => hasClass(node, 'change-day'));
   const entries = days.flatMap((day) => {
     const date = find(day, (node) => node.tagName === 'time');
@@ -96,18 +100,14 @@ function verifyChangelog(timeline, { additions, update }) {
       throw new Error(`Expected “${title}” in “${category}” for the addition at ${path}`);
     }
   }
-  if (update) {
+  for (const update of updates) {
     const rows = entries.filter(({ row, date }) => {
-      const title = find(row, (node) => hasClass(node, 'change-title'));
-      return date === update.date && title && compact(text(title)) === update.summary;
+      const title = find(row, (node) => node.tagName === 'a' && attribute(node, 'href') === update.href);
+      return date === update.date && hasClass(row, 'change-update') && title && compact(text(title)) === update.title;
     });
-    if (rows.length !== 1) throw new Error(`Expected one release entry for “${update.summary}”, found ${rows.length}`);
-    const list = required(rows[0].row, (node) => hasClass(node, 'change-notes'), 'release notes');
-    const actual = list.childNodes.filter((node) => node.tagName === 'li').map((node) => compact(text(node)));
-    const expected = update.pages.map(({ title, note }) => compact(`${title}. ${note}`));
-    if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-      throw new Error(`Release notes differ. Expected ${expected.join(' | ')}. Found ${actual.join(' | ') || 'no notes'}`);
-    }
+    if (rows.length !== 1) throw new Error(`Expected one update for “${update.title}” on ${update.date}, found ${rows.length}`);
+    const note = required(rows[0].row, (node) => hasClass(node, 'change-note'), 'update description');
+    compare(compact(update.note), compact(text(note)), `Update for “${update.title}”`);
   }
 }
 

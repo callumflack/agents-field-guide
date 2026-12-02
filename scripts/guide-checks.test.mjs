@@ -51,12 +51,16 @@ test('the release command detects stale article content and wrong entries even w
   write('references/index.md', doc('References', '- [Existing](/references/existing/)\n- [New](/references/new/)'));
   write('references/existing.md', doc('Existing', 'Approved wording.'));
   write('references/new.md', doc('New', 'New article.'));
+  mkdirSync(join(cwd, 'src/data'), { recursive: true });
+  writeFileSync(join(cwd, 'src/data/changelog.json'), JSON.stringify([
+    { date: '2026-11-28', title: 'Existing', href: '/references/existing/', note: 'Expanded the worked example.' },
+  ]));
   git('add', '.');
   git('commit', '-m', 'Update and add references');
 
   const article = (title, body) => `<main id="main-content"><h1>${title}</h1><article><p>${body}</p></article></main>`;
   const addition = '<li class="change-page"><a href="/references/new/">New</a><span class="change-category">References</span></li>';
-  const update = '<li class="change-page"><span class="change-title">Update and add references</span><ul class="change-notes"><li><a href="/references/existing/">Existing</a>. Updated the opening text.</li></ul></li>';
+  const update = '<li class="change-page change-update"><a href="/references/existing/">Existing</a><span class="change-note">Expanded the worked example.</span></li>';
   const changelog = (rows) => `<ol data-slot="changelog"><li class="change-day"><time datetime="2026-11-28">28 Nov</time><ul class="change-pages">${rows}</ul></li></ol>`;
   const pages = new Map([
     ['/references/', article('References', 'The catalogue.')],
@@ -84,7 +88,11 @@ test('the release command detects stale article content and wrong entries even w
 
   pages.set('/changelog/', changelog(addition));
   published.set('/changelog/', pages.get('/changelog/'));
-  await assert.rejects(check, (error) => error.code === 1 && /Expected one release entry for “Update and add references”, found 0/.test(error.stderr));
+  await assert.rejects(check, (error) => error.code === 1 && /Expected one update for “Existing” on 2026-11-28, found 0/.test(error.stderr));
+
+  pages.set('/changelog/', changelog(update.replace('Expanded the worked example.', 'Wrong description.') + addition));
+  published.set('/changelog/', pages.get('/changelog/'));
+  await assert.rejects(check, (error) => error.code === 1 && /Update for “Existing” differs/.test(error.stderr));
 });
 
 test('the reference report shows editorial links and shared citations while ignoring catalogue navigation', async (t) => {

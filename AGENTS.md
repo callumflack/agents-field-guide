@@ -8,7 +8,7 @@ Save originals under `sources/<reference-slug>/` and run `npm run sources:upload
 
 Apply the writing guide’s catalogue rules to every index entry, including prompts. Check the generated homepage after changing catalogue copy.
 
-New catalogue pages appear once in the changelog as additions. Changes to existing public pages and catalogues get short update bullets, including after a squash. Follow the [changelog rules](docs/writing-guide.md#changelog) and check the rendered entry before and after publishing.
+For public content changes, follow the [changelog rules](docs/writing-guide.md#changelog): select what helps a returning reader find new or meaningfully changed material. Check the rendered history and its header date before and after publishing.
 
 When changing behavior, preserve existing presentation. Carry styles forward when replacing components, and compare the rendered result against the previous version before finishing.
 

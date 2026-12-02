@@ -14,6 +14,7 @@ import {
   stripBase,
 } from "@cloudflare/nimbus-docs/runtime";
 import { components } from "../components";
+import { guideChangelog } from "../lib/guide-additions";
 
 export const getStaticPaths = getDocsStaticPaths;
 
@@ -36,9 +37,10 @@ const prevNext = await getPrevNext(currentSlug, {
 // breadcrumb hrefs — parity with the getSidebar call above.
 const breadcrumbs = await getBreadcrumbs(currentSlug, { collection: entry.collection });
 const editUrl = await getEditUrl(entry);
-// Frontmatter wins; git is the fallback.
-const lastUpdated = entry.data.lastUpdated ??
-  await getLastUpdated(entry);
+const latestChange = currentSlug === "/changelog" ? (await guideChangelog())[0]?.date : undefined;
+const lastUpdated = currentSlug === "/changelog"
+  ? latestChange ? new Date(`${latestChange}T00:00:00Z`) : undefined
+  : entry.data.lastUpdated ?? await getLastUpdated(entry);
 // `tocOn` already implies `tableOfContents !== false`, but TS can't carry
 // that boolean narrowing to the value here — re-check it so `getTOC` only
 // ever sees its options object (or undefined), never `false`.

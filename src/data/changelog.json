@@ -1,0 +1,38 @@
+[
+  {
+    "date": "2026-12-01",
+    "title": "Take a breadboard from sketch to proof",
+    "href": "/methods/breadboard-to-proof/",
+    "note": "Added a tools and prompts list."
+  },
+  {
+    "date": "2026-12-01",
+    "title": "Four playbooks",
+    "href": "/methods/",
+    "note": "Renamed to include their authors."
+  },
+  {
+    "date": "2026-12-01",
+    "title": "Skills",
+    "href": "/skills/",
+    "note": "Removed the retired Karpathy Guidelines skill."
+  },
+  {
+    "date": "2026-11-28",
+    "title": "Four Dark Corners of Requirements Engineering",
+    "href": "/references/four-dark-corners-of-requirements-engineering/",
+    "note": "Added “Building with agents”."
+  },
+  {
+    "date": "2026-11-27",
+    "title": "Intent specialists",
+    "href": "/methods/give-a-job-to-a-specialist/",
+    "note": "Added installation links for all six specialists."
+  },
+  {
+    "date": "2026-11-27",
+    "title": "Skills",
+    "href": "/skills/",
+    "note": "Added Intent specialists, outtrue, Jakub Antalik, Ibelick and @shadcn/lint."
+  }
+]

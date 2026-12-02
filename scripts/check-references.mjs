@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { markdownToMdast, mdxToMdast } from 'satteri';
 import { guidePageHref } from '../src/lib/catalogue.mjs';
-import { readDocument } from '../src/lib/changelog-details.mjs';
+import { readDocument } from '../src/lib/markdown-document.mjs';
 import { categoryGroups, guideSite, legacyRedirects } from '../src/lib/navigation.mjs';
 
 const docsDirectory = 'src/content/docs';

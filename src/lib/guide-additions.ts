@@ -1,6 +1,6 @@
 import { getCollection } from "astro:content";
-import { relative, resolve } from "node:path";
-import { pageAdditions, pageUpdates } from "./changelog.mjs";
+import { pageAdditions } from "./changelog.mjs";
+import updates from "../data/changelog.json";
 import { cataloguePageHrefs } from "./catalogue.mjs";
 import { categoryGroups, legacyRedirects } from "./navigation.mjs";
 
@@ -28,18 +28,12 @@ export async function guideAdditions() {
   return pageAdditions([...pages.values()], process.cwd());
 }
 
-export async function guideUpdates() {
-  const cwd = process.cwd();
-  const docs = await getCollection("docs");
-  const hrefsByFile = new Map<string, string>();
-  for (const entry of docs) {
-    if (entry.data.draft || !entry.filePath) continue;
-    const slug = entry.id.replace(/\/index$/, "");
-    hrefsByFile.set(relative(cwd, resolve(cwd, entry.filePath)), slug === "index" ? "/" : `/${slug}/`);
-  }
-
-  return pageUpdates(cwd).map(({ pages, ...update }) => ({
-    ...update,
-    pages: pages.map(({ file, ...page }) => ({ ...page, href: hrefsByFile.get(file) })),
+export async function guideChangelog() {
+  const additions = await guideAdditions();
+  const dates = [...new Set([...additions, ...updates].map(({ date }) => date))].sort((a, b) => b.localeCompare(a));
+  return dates.map((date) => ({
+    date,
+    additions: additions.filter((page) => page.date === date),
+    updates: updates.filter((page) => page.date === date),
   }));
 }

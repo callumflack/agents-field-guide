@@ -34,11 +34,13 @@ Use the [external skills inventory procedure](external-skills-inventory.md) to r
 
 ## Changelog
 
-New catalogue pages keep their Git addition dates. The changelog compares each public update commit with its first parent. The commit subject is the heading, with one short bullet per changed page. The bullets name distinct catalogue and page updates and group repeated actions such as adding several install links. This works the same way for a squash commit. Write a subject that tells readers what shipped. A new page and its catalogue link appear once as an addition. The homepage’s Recently added list shows new pages.
+The changelog helps returning readers answer “What’s new, and what’s worth looking at again?” Group entries by date, with linked titles and brief descriptions. New catalogue pages appear automatically once, using their Git addition dates and category. The homepage’s Recently added list also shows new pages.
 
-Publishing a draft and withdrawing a public page both create updates. Draft-only work, infrastructure, and the generated homepage stay out of the changelog.
+Select substantive updates in `src/data/changelog.json`: use the publication date, a linked page title and one sentence of at most twelve words describing the change. Group related renames in one entry, linking their catalogue. For example: “Four playbooks. Renamed to include their authors.” A useful page update is “Take a breadboard from sketch to proof. Added a tools and prompts list.” Let long titles wrap naturally; keep the reading column narrow rather than truncating text.
 
-After committing a public content update locally, open the resulting changelog before pushing. Review the entry with the changed pages. After deployment, use the [release check](../README.md#release-check) with the approved preview to verify the live pages and changelog.
+Describe each reader-facing change once. A new page’s addition covers its final published content; leave same-day edits and its catalogue link out of update notes. Catalogue synchronisation, corrected backlinks, minor copy cleanup, drafts and infrastructure stay in Git. Commit subjects and working-session summaries do not appear in the changelog. Include a removal when readers need to know that a resource is no longer recommended; omit routine maintenance. These rules apply equally to single commits and squashed releases.
+
+Review selected notes alongside the changed pages before publication. Check that the header’s Updated date matches the newest visible entry and that HTML and Markdown show the same history. After deployment, use the [release check](../README.md#release-check) with the approved preview to verify the live pages and changelog.
 
 ## Preserve reference sources
 

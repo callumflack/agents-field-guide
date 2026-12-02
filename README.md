@@ -10,7 +10,7 @@ Original reference sources are stored in R2 and served through `sources.afg.call
 
 Pushes to `main` build with `npm run build` in Cloudflare Workers Builds and deploy `dist/` to the live site. For a local build, run `npm run build`.
 
-The [changelog](https://afg.callum.website/changelog/) records catalogue additions and groups edits by their first-parent release commit. Before building, a shallow clone fetches the complete history from origin so older entries keep their original dates.
+The [changelog](https://afg.callum.website/changelog/) lists new pages automatically and selected reader-facing updates from `src/data/changelog.json`, grouped by date. Follow the [changelog writing rules](docs/writing-guide.md#changelog) when selecting updates. Before building, a shallow clone fetches the complete history from origin so additions keep their original dates.
 
 ### Release check
 
@@ -20,7 +20,7 @@ After sign-off, build and serve the reviewed copy from the release commit so the
 npm run release:check -- --preview http://127.0.0.1:4339
 ```
 
-Use the origin of the approved preview. The check uses `HEAD` by default and compares the rendered titles, descriptions and articles of the release’s public pages with production. It checks the rendered changelog against the preview and verifies the release’s expected additions and update notes. Pass `--commit <ref>` to select a different release. Pass extra page paths to cover changes from shared components or partials.
+Use the origin of the approved preview. The check uses `HEAD` by default and compares the rendered titles, descriptions and articles of the release’s public pages with production. It compares the rendered changelog with the preview, verifies the release’s new-page additions and checks the selected update notes saved at that revision. Pass `--commit <ref>` to select a different release. Pass extra page paths to cover changes from shared components or partials.
 
 ### Cross-reference check
 

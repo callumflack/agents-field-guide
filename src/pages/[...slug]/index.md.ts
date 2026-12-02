@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { markdownRoute } from "@cloudflare/nimbus-docs/agent-endpoints";
-import { guideAdditions } from "../../lib/guide-additions";
+import { guideAdditions, guideChangelog } from "../../lib/guide-additions";
 
 const markdown = markdownRoute();
 export const getStaticPaths = markdown.getStaticPaths;
@@ -10,12 +10,12 @@ export const GET: APIRoute = async (context) => {
   if ((!isHomepage && context.params.slug !== "changelog") || !response.ok) return response;
 
   const additions = (await guideAdditions()).slice(0, isHomepage ? 3 : undefined);
-  const dates = [...new Set(additions.map((page) => page.date))];
-  const timeline = dates.map((date) => `## ${date}\n\n${additions
-    .filter((page) => page.date === date)
-    .map((page) => `- [${page.title}](${page.href}) — ${page.category}`)
-    .join("\n")}`).join("\n\n");
   const body = await response.text();
+  const days = isHomepage ? [] : await guideChangelog();
+  const timeline = days.map(({ date, additions, updates }) => `## ${date}\n\n${[
+    ...additions.map((page) => `- [${page.title}](${page.href}) — ${page.category}`),
+    ...updates.map((page) => `- [${page.title}](${page.href}). ${page.note}`),
+  ].join("\n")}`).join("\n\n");
   const source = body.indexOf("\nSource: ");
   const content = isHomepage
     ? body.replace(/(## Recently added\n)/, `$1\n${additions.map((page) => `- [${page.title}](${page.href})`).join("\n")}\n`)
