@@ -47,6 +47,8 @@ export function pageUpdates(cwd, since = '33e36679d20ed1b5c356dae00c43ac8a972635
   return git('log', '--first-parent', '--format=%H%x00%cI%x00%s', `${since}..${until}`)
     .split('\n').filter(Boolean).flatMap((release) => {
       const [hash, committedAt, summary] = release.split('\0');
+      // Callum requested that this withdrawal stay out of the public history.
+      if (hash === '0d0eb3a8937dba6182de01a1f689a8fbb677b760') return [];
       const parent = `${hash}^1`;
       const names = git('diff', '--name-status', '-z', '--find-renames', parent, hash, '--', 'src/content/docs').split('\0').filter(Boolean);
       const changes = [];
