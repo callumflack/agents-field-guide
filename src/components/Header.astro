@@ -1,9 +1,7 @@
 ---
 import Logo from "./Logo.astro";
 import type { SidebarSection } from "@cloudflare/nimbus-docs/types";
-import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
 import { Button } from "./ui/button";
-import { LinkButton } from "./ui/link-button";
 import { ThemeToggle } from "./ui/theme-toggle";
 import SearchTrigger from "./ui/search/SearchTrigger.astro";
 import { config } from "virtual:nimbus/config";
@@ -94,25 +92,17 @@ const resolveSectionHref = (href: string): string =>
     <div class="flex items-center gap-2 shrink-0">
       <slot name="actions" />
       <a
+        href="https://github.com/callumflack/agents-field-guide"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-[0.8125rem] font-medium text-muted-foreground hover:text-foreground no-underline px-2 py-1 rounded-md"
+      >GitHub</a>
+      <a
         href={withBase("/changelog/", import.meta.env.BASE_URL)}
         aria-current={currentSlug === "/changelog" ? "page" : undefined}
         class="text-[0.8125rem] font-medium text-muted-foreground hover:text-foreground no-underline px-2 py-1 rounded-md"
       >Changelog</a>
       {config.search !== false && <SearchTrigger />}
-      {config.github && (
-        <LinkButton
-          href={config.github}
-          variant="minimal"
-          shape="square"
-          size="sm"
-          aria-label="GitHub"
-          target="_blank"
-          rel="noopener"
-          class="text-muted-foreground"
-        >
-          <Icon name="ph:github-logo" class="w-4 h-4" />
-        </LinkButton>
-      )}
       <ThemeToggle />
       {showSidebar && (
         <Button
