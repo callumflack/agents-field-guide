@@ -1,6 +1,12 @@
 [
   {
     "date": "2026-12-04",
+    "title": "Glossary",
+    "href": "/glossary/",
+    "note": "Added a glossary of concepts and where the guide teaches them."
+  },
+  {
+    "date": "2026-12-04",
     "title": "Skills",
     "href": "/skills/",
     "note": "Added choose-oracle and event-order-walk."

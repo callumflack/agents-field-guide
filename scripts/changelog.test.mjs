@@ -6,6 +6,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pageAdditions } from '../src/lib/changelog.mjs';
+import { cataloguePageHrefs } from '../src/lib/catalogue.mjs';
+import { categoryGroups } from '../src/lib/navigation.mjs';
 
 test('addition dates survive edits, renames and a shallow build checkout; uncommitted pages are omitted', () => {
   const cwd = mkdtempSync(join(tmpdir(), 'field-guide-changelog-'));
@@ -56,6 +58,10 @@ test('addition dates survive edits, renames and a shallow build checkout; uncomm
 
 test('reader notes stay brief, link to public pages and occur once per page and day', () => {
   const updates = JSON.parse(readFileSync(new URL('../src/data/changelog.json', import.meta.url), 'utf8'));
+  // Only catalogue pages get an automatic addition; a note is the only record of a new top-level page.
+  const cataloguePages = new Set(categoryGroups.flatMap(({ segment }) => cataloguePageHrefs(
+    readFileSync(new URL(`../src/content/docs${segment}/index.md`, import.meta.url), 'utf8'),
+  )));
   const seen = new Set();
   for (const { date, title, href, note } of updates) {
     assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
@@ -67,8 +73,10 @@ test('reader notes stay brief, link to public pages and occur once per page and 
     const target = files.map((file) => new URL(`../src/content/docs${file}`, import.meta.url)).find(existsSync);
     assert.ok(target, `${href} must resolve`);
     assert.doesNotMatch(readFileSync(target, 'utf8'), /^draft: true$/m);
-    const [addition] = pageAdditions([{ file: fileURLToPath(target), title }], fileURLToPath(new URL('..', import.meta.url)));
-    assert.notEqual(addition?.date, date, `${title}: same-day edits belong to the new-page addition`);
+    if (cataloguePages.has(href)) {
+      const [addition] = pageAdditions([{ file: fileURLToPath(target), title }], fileURLToPath(new URL('..', import.meta.url)));
+      assert.notEqual(addition?.date, date, `${title}: same-day edits belong to the new-page addition`);
+    }
     assert.ok(note.trim().split(/\s+/).length <= 12, `${title}: keep the change description within twelve words`);
     assert.match(note, /^[^.!?]+[.!?]$/u, `${title}: use one sentence`);
     const key = `${date}:${href}`;

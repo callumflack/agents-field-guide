@@ -1,0 +1,36 @@
+// Every glossary link must reach a built page and, when it names one, a heading.
+// Whether the linked page still teaches the term needs a reader; see docs/writing-guide.md#glossary.
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { guideSite, legacyRedirects } from '../src/lib/navigation.mjs';
+
+const dist = join(process.cwd(), 'dist');
+const origin = new URL(guideSite).origin;
+const glossaryHref = '/glossary/';
+
+function built(pathname) {
+  const file = join(dist, pathname.endsWith('/') ? `${pathname}index.html` : pathname);
+  return existsSync(file) ? readFileSync(file, 'utf8') : undefined;
+}
+
+const page = built(glossaryHref);
+if (!page) {
+  console.error(`${glossaryHref}: not built.`);
+  process.exit(1);
+}
+
+const article = page.match(/<article\b[\s\S]*?<\/article>/)?.[0] ?? '';
+const problems = new Set();
+for (const [, href] of article.matchAll(/ href="([^"]+)"/g)) {
+  const url = new URL(href.replaceAll('&amp;', '&'), new URL(glossaryHref, guideSite));
+  if (url.origin !== origin) continue;
+  const target = built(url.pathname);
+  const heading = decodeURIComponent(url.hash.slice(1));
+  const moved = legacyRedirects[url.pathname.replace(/\/$/, '')];
+  if (moved) problems.add(`${href}: moved to ${moved}.`);
+  else if (!target) problems.add(`${href}: no built page.`);
+  else if (heading && !target.includes(` id="${heading}"`)) problems.add(`${href}: no heading #${heading}.`);
+}
+
+for (const problem of problems) console.error(`Glossary link ${problem}`);
+if (problems.size) process.exitCode = 1;

@@ -14,7 +14,7 @@
     "catalogue:sync": "node scripts/sync-catalogue.mjs",
     "prebuild": "node scripts/ensure-git-history.mjs && npm run test:changelog && npm run test:catalogue && node scripts/sync-catalogue.mjs --check",
     "build": "astro build",
-    "postbuild": "node scripts/sync-catalogue.mjs --check-breadcrumbs",
+    "postbuild": "node scripts/sync-catalogue.mjs --check-breadcrumbs && node scripts/check-glossary.mjs",
     "preview": "astro preview",
     "typecheck": "astro check",
     "lint:docs": "nimbus-docs lint",

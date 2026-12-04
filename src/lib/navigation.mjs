@@ -3,6 +3,7 @@ export const guideSite = 'https://afg.callum.website';
 export const guideNavigation = [
   "index",
   "changelog",
+  "glossary",
   {
     "label": "Skills",
     "segment": "/skills",

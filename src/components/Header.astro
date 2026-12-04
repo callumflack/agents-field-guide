@@ -102,6 +102,11 @@ const resolveSectionHref = (href: string): string =>
         aria-current={currentSlug === "/changelog" ? "page" : undefined}
         class="text-[0.8125rem] font-medium text-muted-foreground hover:text-foreground no-underline px-2 py-1 rounded-md"
       >Changelog</a>
+      <a
+        href={withBase("/glossary/", import.meta.env.BASE_URL)}
+        aria-current={currentSlug === "/glossary" ? "page" : undefined}
+        class="text-[0.8125rem] font-medium text-muted-foreground hover:text-foreground no-underline px-2 py-1 rounded-md"
+      >Glossary</a>
       {config.search !== false && <SearchTrigger />}
       <ThemeToggle />
       {showSidebar && (

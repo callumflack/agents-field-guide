@@ -32,6 +32,19 @@ Only an explicit request for original writing, interpretation or adaptation perm
 
 Use the [external skills inventory procedure](external-skills-inventory.md) to refresh the public collection links.
 
+## Glossary
+
+The [glossary](../src/content/docs/glossary.md) is a second way into the guide: a reader arrives with a word and leaves at the pages that teach it. It is kept by hand because deciding whether a page teaches a term means reading the page.
+
+When you file or substantially change a page, read it against the glossary. A page teaches a term when its method depends on the idea, whether or not it prints the word. A passing mention does not count.
+
+- Add the page to “In the guide” for each term it teaches. List a prompt page first when a guide prompt uses the term. These links are navigation.
+- When the page teaches an idea the glossary lacks, propose the headword, its definition and its pages to Callum. A definition is original writing and needs his request.
+- Keep one `##` heading per term in alphabetical order. An entry has a one- or two-sentence definition in the wording of the page that teaches it, then optional “Also called” (true synonyms) and “Related” (neighbouring terms that differ) lines, then “In the guide”. A see-entry is one line pointing to its headword.
+- Update the private edition in the same task.
+
+The build fails when a glossary link points to a missing page, a moved page or a missing heading. It cannot tell whether a linked page still teaches the term.
+
 ## Changelog
 
 The changelog helps returning readers answer “What’s new, and what’s worth looking at again?” Group entries by date, with linked titles and brief descriptions. New catalogue pages appear automatically once, using their Git addition dates and category. The homepage’s Recently added list also shows new pages.
