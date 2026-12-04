@@ -21,8 +21,8 @@ These three collections cover different stretches of the work: deciding what to 
 
 - [Test audit](/skills/test-audit/). Peter Steinberger’s skill for checking what each test protects, where to prove it, and whether stronger coverage already exists.
 - [Cognitive load](https://www.skills.sh/callumflack/skills/cognitive-load). Adapted from Artem Zakirullin’s prompt for reviewing code that overloads working memory through complex conditionals, shallow abstractions, and needless indirection.
-- [`choose-oracle`](https://www.skills.sh/callumflack/skills/choose-oracle). Choose the cheapest falsifiable verification oracle before writing tests, harnesses, or formal models.
-- [`event-order-walk`](https://www.skills.sh/callumflack/skills/event-order-walk). Drive real stateful async code against held-promise ports with a seeded walk, faults on every request kind, and a quiet-period end-state check.
+- [Choose oracle](https://www.skills.sh/callumflack/skills/choose-oracle). Choose the cheapest falsifiable verification oracle before writing tests, harnesses, or formal models.
+- [Event order walk](https://www.skills.sh/callumflack/skills/event-order-walk). Drive real stateful async code against held-promise ports with a seeded walk, faults on every request kind, and a quiet-period end-state check.
 - [Eric Provencher’s Orchestrate](https://github.com/provencher/codex-skills/tree/main/orchestrate). *Older GPT-5.6 guidance.* Out of date for my current workflow. For newer models, use [Coordinate work in Codex (Sol/Astra 6.2) — Eric Provencher](/methods/coordinate-work-in-codex/) playbook.
 - [HumanLayer](https://github.com/humanlayer/skills). Design an agent loop around the human review points, then package the repeatable part as a skill and monitor. I use [`show-me`](https://github.com/humanlayer/skills/tree/main/plugins/show-me) when prose is hard to scan.
 
@@ -35,8 +35,8 @@ These three collections cover different stretches of the work: deciding what to 
 - [Ibelick’s UI Skills](https://github.com/ibelick/ui-skills). Design engineering skills, including `component-canvas` for exploring existing UI components and their variants.
 - [Benji Taylor’s Stageshow](https://github.com/benjitaylor/skills). Build a still or animated product mockup for a launch page, feature card, or walkthrough.
 - [Vojtěch Holík’s Good CSS](https://github.com/vojtaholik/good-css). Find a native CSS solution before adding breakpoints, wrappers, or JavaScript.
-- **Florian Kiem.** Use [Prefer Container Queries](https://raw.githubusercontent.com/flornkm/skills/main/skills/prefer-container-queries/SKILL.md) for components that adapt to their own space, and [WebGL Components](https://raw.githubusercontent.com/flornkm/skills/main/skills/webgl-components/SKILL.md) for small shader visuals embedded in a real interface.
-- [**shadcn/ui**](https://github.com/shadcn-ui/ui). Find and compose components from registries, using Base UI, React Aria or Radix.
+- [Florian Kiem](https://github.com/flornkm/skills). Use [Prefer Container Queries](https://raw.githubusercontent.com/flornkm/skills/main/skills/prefer-container-queries/SKILL.md) for components that adapt to their own space, and [WebGL Components](https://raw.githubusercontent.com/flornkm/skills/main/skills/webgl-components/SKILL.md) for small shader visuals embedded in a real interface.
+- [shadcn/ui](https://github.com/shadcn-ui/ui). Find and compose components from registries, using Base UI, React Aria or Radix.
 - [@shadcn/lint](https://github.com/shadcn-ui/lint). An agent-first linter for Tailwind design systems.
 - [Vercel’s agent skills](https://github.com/vercel-labs/agent-skills). Implement view transitions or check a site against Web Interface Guidelines.
 
