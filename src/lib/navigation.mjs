@@ -24,6 +24,7 @@ export const guideNavigation = [
     "landing": "/prompts/",
     "collapsed": true,
     "items": [
+      "prompts/five-checks-before-non-trivial-work",
       "prompts/say-the-right-words",
       "prompts/find-timing-bugs",
       "prompts/ask-for-proof-of-work",
