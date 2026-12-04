@@ -402,3 +402,11 @@
 - Callum flagged Skills catalogue titles in mono (`choose-oracle`, `event-order-walk`) and bold (Florian Kiem, shadcn/ui). Rule: catalogue titles are plain links at link weight; skill names in prose stay mono, linked or not. Playbook prose was briefly de-monoed by mistake and restored.
 - Both rules are in `docs/writing-guide.md`. Florian Kiem's title now links to `github.com/flornkm/skills`. No changelog entry (minor copy cleanup); the private edition lists none of these entries.
 - Published `a62d013`; `release:check` passed for `/skills/` and `/changelog/`.
+
+## 2026-12-04 — Glossary upkeep fixes
+
+- Callum asked whether the glossary's upkeep was okay as built. Verdict: yes. He asked for the three small fixes named in that answer to be made rather than listed.
+- `scripts/check-glossary.mjs` now fails when it finds no links inside `<article>`; before, a renamed wrapper would have passed silently. The writing-guide rule now covers removing a link and proposing a headword's retirement, and names the private edition note with its stripped-link diff.
+- Decision (Callum): a glossary is complete by its terms, so pages without a glossary link are not a gap. No per-page frontmatter terms field and no new-page backstop.
+- Negative control: a copy of the built page with the wrapper renamed fails the check. `npm run build` passes with its pre and post checks.
+- Callum asked to commit and publish. Pushed to `main` with this entry. No reader-facing change, so no changelog note and no change to the private edition.

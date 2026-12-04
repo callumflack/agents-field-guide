@@ -41,11 +41,12 @@ The [glossary](../src/content/docs/glossary.md) is a second way into the guide: 
 When you file or substantially change a page, read it against the glossary. A page teaches a term when its method depends on the idea, whether or not it prints the word. A passing mention does not count.
 
 - Add the page to “In the guide” for each term it teaches. List a prompt page first when a guide prompt uses the term. These links are navigation.
+- Remove the page from “In the guide” when a change means it no longer teaches the term. When that leaves a headword with no pages, propose retiring it to Callum.
 - When the page teaches an idea the glossary lacks, propose the headword, its definition and its pages to Callum. A definition is original writing and needs his request.
 - Keep one `##` heading per term in alphabetical order. An entry has a one- or two-sentence definition in the wording of the page that teaches it, then optional “Also called” (true synonyms) and “Related” (neighbouring terms that differ) lines, then “In the guide”. A see-entry is one line pointing to its headword.
-- Update the private edition in the same task.
+- Update the private edition, `Agents Field Guide glossary — List.md` in the vault’s `wiki/`, in the same task. It carries the same lines as the site page, with links rewritten for the vault. Diff the two with link targets stripped; only the vault’s link back to the Field Guide should differ.
 
-The build fails when a glossary link points to a missing page, a moved page or a missing heading. It cannot tell whether a linked page still teaches the term.
+The build fails when a glossary link points to a missing page, a moved page or a missing heading, or when the check finds no links on the glossary page. It cannot tell whether a linked page still teaches the term.
 
 ## Changelog
 

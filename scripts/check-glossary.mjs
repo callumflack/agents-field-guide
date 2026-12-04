@@ -20,8 +20,10 @@ if (!page) {
 }
 
 const article = page.match(/<article\b[\s\S]*?<\/article>/)?.[0] ?? '';
+const links = [...article.matchAll(/ href="([^"]+)"/g)];
 const problems = new Set();
-for (const [, href] of article.matchAll(/ href="([^"]+)"/g)) {
+if (!links.length) problems.add('check found no links inside <article>.');
+for (const [, href] of links) {
   const url = new URL(href.replaceAll('&amp;', '&'), new URL(glossaryHref, guideSite));
   if (url.origin !== origin) continue;
   const target = built(url.pathname);
