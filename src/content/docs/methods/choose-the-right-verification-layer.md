@@ -29,6 +29,8 @@ When the failure lives in the browser or transport, run a focused real-browser h
 - **Keep a real, mocked and not-verified ledger.** Record what ran for real, what was mocked, the measured outcomes and what remains unverified (such as deployed environments, real phone keyboards or other browser engines).
 - **Move recurring checks into CI journeys.** Disposable harnesses and archived script copies prove a fix once, not across future changes; promote browser guarantees that must keep holding into committed CI browser checks.
 
+When a repository lacks a repeatable way to launch and drive the real app, use Pstack’s [`create-verification-skill`](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md) to give agents a reusable launch, readiness, driving, evidence and cleanup skill; still promote checks that must guard every pull request into CI.
+
 ## 3. Wire contracts and live environment config
 
 Models and local mocks freeze external services to their documentation. Deployed endpoints diverge from docs, and missing runtime secrets can fail silently — for example an ingest or analytics endpoint returning `204` while dropping every event because a key is missing. Verify wire and config assumptions by reading back the persisted result at the real destination; see [Prove the thing the user can actually do](/methods/prove-the-user-outcome/).
