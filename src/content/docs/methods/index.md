@@ -21,6 +21,7 @@ tableOfContents: false
 
 ## Verify behaviour
 
+- [Executable behavioural oracles for disposable code](/methods/behavioral-oracles-for-disposable-code/). How to build and test software when agents can rewrite any module in sixty seconds.
 - [Choose the right verification layer](/methods/choose-the-right-verification-layer/). Match five classes of failure to what models miss and the cheapest check that catches them.
 - [Prove the thing the user can actually do](/methods/prove-the-user-outcome/). Find where to act and what would prove it worked.
 - [Take a breadboard from sketch to proof](/methods/breadboard-to-proof/). Prove an upload survives reopening.

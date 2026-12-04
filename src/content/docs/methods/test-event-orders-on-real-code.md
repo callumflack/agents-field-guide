@@ -27,3 +27,7 @@ Use [Choose the right verification layer](/methods/choose-the-right-verification
 Finding stranded-state and timing bugs does not require a formal model: what finds them is choosing fresh promises, letting every request kind fail (including reads) and checking where the screen ends up after a quiet period. On a single module with controllable ports, a blind walk on the real code can be the discovery pass’s first instrument.
 
 Reach for [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) when one of three limits applies: rules spanning multiple independent actors that one unit test cannot hold, results that hold only under a stated condition (such as another service’s updates continuing), or claims where every order within bounds must be checked and a sample will not do.
+
+To enforce this walk pattern in agent sessions, install [`event-order-walk`](https://www.skills.sh/callumflack/skills/event-order-walk).
+
+For why these walks anchor reliability while implementation code stays disposable, see [Executable behavioural oracles for disposable code](/methods/behavioral-oracles-for-disposable-code/).

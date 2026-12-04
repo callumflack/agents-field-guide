@@ -45,4 +45,8 @@ Formal proofs verify *around* tangled state rather than removing it. When one sp
 
 When deciding which code-level tests earn their keep — and which implementation-mirroring mocks to skip or delete — see [Test audit](/skills/test-audit/).
 
+To run this gate before writing tests or models, install [`choose-oracle`](https://www.skills.sh/callumflack/skills/choose-oracle).
+
+For why behavioral oracles outlast implementation tests as code is rewritten, see [Executable behavioural oracles for disposable code](/methods/behavioral-oracles-for-disposable-code/).
+
 For the wider argument on what formal proofs actually establish and which assumptions bridge them to the live system, see [The Case Against Formal Verification, 50 Years Later](/references/case-against-formal-verification/).

@@ -51,6 +51,7 @@ export const guideNavigation = [
       "methods/independently-valuable-steps",
       "methods/tiger-style",
       "methods/twelve-rules-for-agentic-coding",
+      "methods/behavioral-oracles-for-disposable-code",
       "methods/choose-the-right-verification-layer",
       "methods/prove-the-user-outcome",
       "methods/breadboard-to-proof",

@@ -1,7 +1,7 @@
 ---
 title: Skills
 description: My skills and the external collections I use, grouped by what they help me do.
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-04
 ---
 
 ## Skills I publish
@@ -21,6 +21,8 @@ These three collections cover different stretches of the work: deciding what to 
 
 - [Test audit](/skills/test-audit/). Peter Steinberger’s skill for checking what each test protects, where to prove it, and whether stronger coverage already exists.
 - [Cognitive load](https://www.skills.sh/callumflack/skills/cognitive-load). Adapted from Artem Zakirullin’s prompt for reviewing code that overloads working memory through complex conditionals, shallow abstractions, and needless indirection.
+- [`choose-oracle`](https://www.skills.sh/callumflack/skills/choose-oracle). Choose the cheapest falsifiable verification oracle before writing tests, harnesses, or formal models.
+- [`event-order-walk`](https://www.skills.sh/callumflack/skills/event-order-walk). Drive real stateful async code against held-promise ports with a seeded walk, faults on every request kind, and a quiet-period end-state check.
 - [Eric Provencher’s Orchestrate](https://github.com/provencher/codex-skills/tree/main/orchestrate). *Older GPT-5.6 guidance.* Out of date for my current workflow. For newer models, use [Coordinate work in Codex (Sol/Astra 6.2) — Eric Provencher](/methods/coordinate-work-in-codex/) playbook.
 - [HumanLayer](https://github.com/humanlayer/skills). Design an agent loop around the human review points, then package the repeatable part as a skill and monitor. I use [`show-me`](https://github.com/humanlayer/skills/tree/main/plugins/show-me) when prose is hard to scan.
 
