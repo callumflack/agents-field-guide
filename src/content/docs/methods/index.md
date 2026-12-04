@@ -21,8 +21,10 @@ tableOfContents: false
 
 ## Verify behaviour
 
+- [Choose the right verification layer](/methods/choose-the-right-verification-layer/). Match five classes of failure to what models miss and the cheapest check that catches them.
 - [Prove the thing the user can actually do](/methods/prove-the-user-outcome/). Find where to act and what would prove it worked.
 - [Take a breadboard from sketch to proof](/methods/breadboard-to-proof/). Prove an upload survives reopening.
+- [Test event orders on real code](/methods/test-event-orders-on-real-code/). Drive real logic against held-promise ports with seeded walks, fault injection and end-state checks.
 - [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/). A method and prompt for checking event order and replaying failures.
 - [Give the agent a way to verify its work](/methods/give-the-agent-a-way-to-verify/). Fast checks for flows and invariants.
 

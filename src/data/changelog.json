@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-04",
+    "title": "Find timing bugs with statecharts",
+    "href": "/methods/find-timing-bugs-with-statecharts/",
+    "note": "Added a three-step retention ladder, triage gate and blind-pass note."
+  },
+  {
     "date": "2026-12-01",
     "title": "Take a breadboard from sketch to proof",
     "href": "/methods/breadboard-to-proof/",
