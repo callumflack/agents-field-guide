@@ -6,6 +6,7 @@ tableOfContents: false
 
 ## Understand a system
 
+- [Find agent opportunities in real cases](/methods/find-agent-opportunities-in-real-cases/). Twelve questions, a handoff outline and a small delegation trial.
 - [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/). Six phases for tracing code, checking rules and verifying outcomes.
 - [Describe how an existing product behaves — Steve Ruiz](/methods/understand-an-existing-product/). Trace what people experience when a flow is interrupted.
 

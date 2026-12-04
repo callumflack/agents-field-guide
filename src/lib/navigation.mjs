@@ -41,6 +41,7 @@ export const guideNavigation = [
     "landing": "/methods/",
     "collapsed": true,
     "items": [
+      "methods/find-agent-opportunities-in-real-cases",
       "methods/investigate-a-system-before-changing-it",
       "methods/understand-an-existing-product",
       "methods/design-modules-around-hidden-decisions",
@@ -91,6 +92,7 @@ export const guideNavigation = [
       "references/breadboards-and-fat-marker-sketches",
       "references/the-power-of-ten",
       "references/case-against-formal-verification",
+      "references/learn-a-field-by-helping-with-real-cases",
       "references/office-procedure-as-practical-action",
       "references/what-toyota-reveals-about-organising-agents",
       "references/production-leveling"

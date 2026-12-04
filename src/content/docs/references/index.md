@@ -31,6 +31,7 @@ tableOfContents: false
 
 ## Work and organisations
 
+- [Learn a field by helping with real cases](/references/learn-a-field-by-helping-with-real-cases/). Useful delegation, expert judgment and learning through real work.
 - [Office Procedure as Practical Action](/references/office-procedure-as-practical-action/). Paper on how office workers carry out procedures in practice.
 - [What Toyota reveals about organising agents](/references/what-toyota-reveals-about-organising-agents/). Production flow, exposed problems and practical help.
 - [Production leveling](/references/production-leveling/). Follow-on to Toyota: volume, mix, changeovers and buffers.
