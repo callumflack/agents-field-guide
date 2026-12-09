@@ -415,3 +415,55 @@
   text-decoration: none;
   margin-inline-start: 0.0625rem;
 }
+
+/* Glossary entries: compact, smaller muted-gray metadata bullets tucked under
+   each definition, and anchor scroll margin tuned to clear the A–Z map. */
+.docs-content.glossary-content > :where(ul:not([class])) {
+  margin-block-start: 0.5rem;
+  padding-inline-start: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.375rem;
+  color: var(--nb-muted-foreground);
+}
+
+.docs-content.glossary-content > :where(ul:not([class])) > :where(li:not([class])) {
+  margin-block: 0.125rem;
+  padding-inline-start: 0.125rem;
+}
+
+.docs-content.glossary-content > :where(ul:not([class])) > :where(li:not([class]))::marker {
+  color: color-mix(in oklch, var(--nb-muted-foreground) 55%, transparent);
+}
+
+.docs-content.glossary-content > :where(ul:not([class])) :where(a:not([class])) {
+  color: var(--nb-muted-foreground);
+  font-weight: 400;
+  text-decoration-color: color-mix(in oklch, var(--nb-border-strong) 75%, transparent);
+  text-underline-offset: 3px;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .docs-content.glossary-content > :where(ul:not([class])) :where(a:not([class])):hover {
+    color: var(--nb-foreground);
+    text-decoration-color: var(--nb-brand);
+  }
+}
+
+.docs-content.glossary-content :where(h2:not([class])) {
+  scroll-margin-block-start: calc(var(--nb-header-height) + 3.75rem);
+}
+
+.docs-content.glossary-content > :where(h2:not([class]):first-child) {
+  margin-block-start: 1rem;
+}
+
+@media (min-width: 74rem) {
+  .docs-content.glossary-content :where(h2:not([class])) {
+    scroll-margin-block-start: calc(var(--nb-header-height) + 1.5rem);
+  }
+
+  .docs-content.glossary-content > :where(h2:not([class]):first-child) {
+    margin-block-start: 3rem;
+  }
+}

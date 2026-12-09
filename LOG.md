@@ -410,3 +410,10 @@
 - Decision (Callum): a glossary is complete by its terms, so pages without a glossary link are not a gap. No per-page frontmatter terms field and no new-page backstop.
 - Negative control: a copy of the built page with the wrapper renamed fails the check. `npm run build` passes with its pre and post checks.
 - Callum asked to commit and publish. Pushed to `main` with this entry. No reader-facing change, so no changelog note and no change to the private edition.
+
+## 2026-12-09 — Glossary layout (alphabet map and compact metadata)
+
+- Callum’s Scrawl requested two layout changes on `/glossary/`: an A–Z alphabet map that jumps to entries and stays reachable while scrolling, plus smaller muted-gray bulleted `Related` / `In the guide` / `Also called` metadata tucked right below each definition.
+- Added `src/components/GlossaryMap.astro` + `src/components/glossary-map.client.ts`, a `margin-start` slot and `articleClass` prop in `src/layouts/DocsLayout.astro`, scoped `.glossary-content` metadata rules in `src/styles/prose.css`, and `tableOfContents: false` + bulleted metadata lines in both `src/content/docs/glossary.md` and Obsidian’s `Agents Field Guide glossary — List.md` (with `docs/writing-guide.md` updated to match).
+- Left all glossary headwords and definitions unchanged pending Callum’s decision on proposed vocabulary additions. Following Scrawl `#1 (0:22)`, removed the `A–Z` label and aligned `A` in the desktop map to the top of `Home`.
+- Callum signed off the local preview at `http://localhost:4349/glossary/` and asked to publish. Publishing the scoped layout slice through Workers Builds on `main` (no changelog note), preserving the two pre-existing uncommitted files (`why-i-turned-off-automatic-agent-memory.md` and `src/data/changelog.json`).

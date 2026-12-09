@@ -1,5 +1,6 @@
 ---
 import DocsLayout from "../layouts/DocsLayout.astro";
+import GlossaryMap from "../components/GlossaryMap.astro";
 import SearchTrigger from "../components/ui/search/SearchTrigger.astro";
 import {
   getDocsStaticPaths,
@@ -47,6 +48,7 @@ const lastUpdated = currentSlug === "/changelog"
 const tocConfig = entry.data.tableOfContents;
 const toc = tocOn && tocConfig !== false ? getTOC(headings, tocConfig) : false;
 const socialImage = entry.data.socialImage ?? ogImageUrl;
+const isGlossary = currentSlug === "/glossary";
 ---
 
 <DocsLayout
@@ -69,7 +71,9 @@ const socialImage = entry.data.socialImage ?? ogImageUrl;
   audience={entry.data.audience}
   collection={entry.collection}
   entryId={entry.id}
+  articleClass={isGlossary ? "glossary-content" : undefined}
 >
+  {isGlossary && <GlossaryMap slot="margin-start" headings={headings} />}
   {currentSlug === "/" && (
     <section class="mt-7 mb-3 grid gap-3" aria-labelledby="guide-search-heading">
       <h2 id="guide-search-heading">What are you trying to do?</h2>

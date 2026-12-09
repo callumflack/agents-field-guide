@@ -1,0 +1,219 @@
+---
+/**
+ * GlossaryMap — sticky A–Z index for the glossary page.
+ * Desktop (>= 74rem) places a 4-column portrait grid in the left margin;
+ * narrower viewports render a sticky horizontal letter strip under the header.
+ */
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const letterIndex = new Map<string, { slug: string; count: number }>();
+
+for (const heading of headings) {
+  if (heading.depth !== 2) continue;
+  const letter = heading.text.trim().match(/[A-Za-z]/)?.[0]?.toUpperCase();
+  if (!letter) continue;
+  const existing = letterIndex.get(letter);
+  if (existing) {
+    existing.count += 1;
+  } else {
+    letterIndex.set(letter, { slug: heading.slug, count: 1 });
+  }
+}
+
+const letters = ALPHABET.map((letter) => {
+  const entry = letterIndex.get(letter);
+  return {
+    letter,
+    slug: entry?.slug ?? null,
+    count: entry?.count ?? 0,
+  };
+});
+---
+
+<nav
+  data-slot="glossary-map"
+  data-glossary-map
+  data-pagefind-ignore
+  aria-label="Glossary alphabet index"
+  class="glossary-map"
+>
+  <div class="glossary-map-inner">
+    <ol class="glossary-map-list" data-glossary-map-list>
+      {letters.map(({ letter, slug, count }) => (
+        <li>
+          {slug ? (
+            <a
+              href={`#${slug}`}
+              data-glossary-letter={letter}
+              class="glossary-map-link"
+              aria-label={`Jump to ${letter} (${count} ${count === 1 ? "term" : "terms"})`}
+            >
+              {letter}
+            </a>
+          ) : (
+            <span class="glossary-map-empty" aria-hidden="true">{letter}</span>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+</nav>
+
+<style>
+  .glossary-map {
+    position: sticky;
+    inset-block-start: var(--nb-header-height);
+    z-index: 20;
+    margin-block: 0.75rem 1.25rem;
+    border-block: 1px solid var(--nb-border);
+    background: color-mix(in oklch, var(--nb-background) 92%, transparent);
+    backdrop-filter: blur(8px);
+  }
+
+  .glossary-map-inner {
+    max-inline-size: var(--nb-content-max);
+    margin-inline: auto;
+    padding-inline: 1rem;
+    padding-block: 0.375rem;
+  }
+
+  @media (min-width: 48rem) {
+    .glossary-map-inner {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  .glossary-map-list {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.125rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .glossary-map-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .glossary-map-link,
+  .glossary-map-empty {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border-radius: var(--nb-radius-sm);
+    font-size: 0.8125rem;
+    line-height: 1;
+    font-weight: 500;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .glossary-map-link::after {
+    content: "";
+    position: absolute;
+    inset-block: min(0px, (100% - 44px) / 2);
+    inset-inline: 0;
+  }
+
+  .glossary-map-link {
+    color: var(--nb-muted-foreground);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .glossary-map-link {
+      transition: background-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .glossary-map-link:hover {
+      background: var(--nb-accent);
+      color: var(--nb-foreground);
+    }
+  }
+
+  .glossary-map-link:active {
+    transform: scale(0.95);
+  }
+
+  .glossary-map-link[aria-current="location"] {
+    background: var(--nb-brand-wash);
+    color: var(--nb-brand);
+    font-weight: 600;
+  }
+
+  .glossary-map-empty {
+    color: color-mix(in oklch, var(--nb-muted-foreground) 32%, transparent);
+    user-select: none;
+  }
+
+  @media (min-width: 48rem) {
+    .glossary-map-list > li {
+      flex: 1 1 0;
+      min-inline-size: 0;
+    }
+
+    .glossary-map-link,
+    .glossary-map-empty {
+      inline-size: 100%;
+      max-inline-size: 1.875rem;
+    }
+  }
+
+  @media (min-width: 74rem) {
+    .glossary-map {
+      position: static;
+      margin: 0;
+      border: 0;
+      background: transparent;
+      backdrop-filter: none;
+    }
+
+    .glossary-map-inner {
+      max-inline-size: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .glossary-map-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1.875rem);
+      gap: 0.125rem;
+      overflow: visible;
+    }
+
+    .glossary-map-link,
+    .glossary-map-empty {
+      inline-size: 1.875rem;
+      block-size: 1.875rem;
+    }
+
+    .glossary-map-link::after {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import "./glossary-map.client";
+</script>

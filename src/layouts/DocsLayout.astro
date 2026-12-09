@@ -23,9 +23,9 @@ import { Badge } from "@/components/ui/badge";
 import type { DocsPageProps } from "@cloudflare/nimbus-docs/types";
 import { getVersionStatus, getVersionAlternates, withBase } from "@cloudflare/nimbus-docs/runtime";
 
-type Props = DocsPageProps & { audience?: "human" };
+type Props = DocsPageProps & { audience?: "human"; articleClass?: string };
 
-const { title, description, sidebar, headings, breadcrumbs, prevNext, mode = "doc", banner, head = [], searchable, noindex, markdownUrl, socialImage, lastUpdated, editUrl, draft, audience, collection, entryId } = Astro.props;
+const { title, description, sidebar, headings, breadcrumbs, prevNext, mode = "doc", banner, head = [], searchable, noindex, markdownUrl, socialImage, lastUpdated, editUrl, draft, audience, collection, entryId, articleClass } = Astro.props;
 
 // `searchable` derives from `noindex` when omitted: a non-crawlable page is
 // by default not in the site search either. Explicit `searchable: true`
@@ -83,6 +83,7 @@ const showFilter = countLinks(sidebar) >= 12;
 const hasMobileToc = headings !== false && headings.length > 0;
 const hasHeader = Astro.slots.has("header");
 const hasSidebar = Astro.slots.has("sidebar");
+const hasMarginStart = Astro.slots.has("margin-start");
 const hasPageTitle = Astro.slots.has("page-title");
 const hasContentFooter = Astro.slots.has("content-footer");
 const hasPagination = Astro.slots.has("pagination");
@@ -192,72 +193,145 @@ const hasPagination = Astro.slots.has("pagination");
           )}
 
           <main id="main-content" tabindex="-1" transition:name="nb-content" class="flex-1 min-w-0">
-            <div class="mx-auto max-w-(--nb-content-max) px-4 md:px-6 pt-6 pb-12">
-              {versionStatus?.isDeprecated && (
-                <Banner
-                  variant="caution"
-                  content={
-                    currentSiblingUrl
-                      ? `This is the <strong>${versionStatus.version}</strong> version of the docs and is no longer maintained. The latest version of this page is at <a href="${currentSiblingUrl}">${currentSiblingUrl}</a>.`
-                      : `This is the <strong>${versionStatus.version}</strong> version of the docs and is no longer maintained. See the <a href="${homeHref}">current docs</a> for up-to-date content.`
-                  }
-                />
-              )}
-              {banner && <Banner content={banner.content} variant={banner.type} dismissible={banner.dismissible} />}
-              <Breadcrumbs items={breadcrumbs} class="pb-2" />
-              <div {...pagefindAttrs}>
+            {hasMarginStart ? (
+              <div class="nb-margin-layout pt-6 pb-12" {...pagefindAttrs}>
                 {pagefindDeprecated && <span hidden data-pagefind-filter="status:deprecated"></span>}
-                {hasPageTitle ? (
-                  <slot name="page-title" />
-                ) : (
-                  <Fragment>
-                    {/* The page header: title, description and page actions, as one styleable part. */}
-                    <div data-slot="page-header" class="mt-6">
-                    <div class="flex items-center gap-3 flex-wrap">
-                      <h1 class="text-foreground mb-0 [overflow-wrap:anywhere] [text-wrap:balance]" style={`font-size:var(--nb-h1-size);line-height:var(--nb-h1-leading);font-weight:var(--nb-h1-weight);letter-spacing:var(--nb-h1-tracking)`}>{title}</h1>
-                    </div>
-                    {description && (
-                      <p class="text-base leading-7 sm:text-lg sm:leading-7 text-muted-foreground mt-2 mb-2 [text-wrap:pretty]">{description}</p>
-                    )}
-                    <PageActions markdownUrl={markdownUrl} lastUpdated={lastUpdated} class={description ? undefined : "mt-3"}>
-                      {capabilities.mcpUrl && <ConnectMcp />}
-                    </PageActions>
-                    </div>
-                    {hasMobileToc && (
-                      <div class="border-border bg-background/95 supports-[backdrop-filter]:bg-background/80 sticky top-(--nb-header-height) z-20 -mx-4 mt-3 mb-6 border-y px-4 py-2 backdrop-blur md:hidden">
-                        <MobileTOC headings={headings} />
-                      </div>
-                    )}
-                    {(markdownUrl || audience === "human") && (
-                      audience === "human" ? (
-                        <div class="mt-3 mb-6 flex items-center gap-3" role="none">
-                          <div class="h-px flex-1 bg-border"></div>
-                          <Badge text="For humans" variant="success" size="small" class="font-mono uppercase border border-success/15" />
-                          <div class="h-px flex-1 bg-border"></div>
-                        </div>
-                      ) : (
-                        <div class={`mt-3 mb-6 h-px w-full bg-border ${hasMobileToc ? "hidden md:block" : ""}`} role="none" />
-                      )
-                    )}
-                    {!description && !markdownUrl && audience !== "human" && <div class="mb-4" />}
-                  </Fragment>
-                )}
-                <article class="docs-content max-w-none">
-                  <slot />
-                </article>
-                {hasContentFooter ? (
-                  <slot name="content-footer" />
-                ) : editUrl && (
-                  <div class="mt-8 mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                    <a href={editUrl} class="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors no-underline" target="_blank" rel="noopener">
-                      <Icon name="ph:pencil-simple" class="w-3.5 h-3.5" />
-                      Edit this page
-                    </a>
+                <div class="nb-margin-header px-4 md:px-6">
+                  {versionStatus?.isDeprecated && (
+                    <Banner
+                      variant="caution"
+                      content={
+                        currentSiblingUrl
+                          ? `This is the <strong>${versionStatus.version}</strong> version of the docs and is no longer maintained. The latest version of this page is at <a href="${currentSiblingUrl}">${currentSiblingUrl}</a>.`
+                          : `This is the <strong>${versionStatus.version}</strong> version of the docs and is no longer maintained. See the <a href="${homeHref}">current docs</a> for up-to-date content.`
+                      }
+                    />
+                  )}
+                  {banner && <Banner content={banner.content} variant={banner.type} dismissible={banner.dismissible} />}
+                  <div data-pagefind-ignore>
+                    <Breadcrumbs items={breadcrumbs} class="pb-2" />
                   </div>
-                )}
+                  {hasPageTitle ? (
+                    <slot name="page-title" />
+                  ) : (
+                    <Fragment>
+                      {/* The page header: title, description and page actions, as one styleable part. */}
+                      <div data-slot="page-header" class="mt-6">
+                        <div class="flex items-center gap-3 flex-wrap">
+                          <h1 class="text-foreground mb-0 [overflow-wrap:anywhere] [text-wrap:balance]" style={`font-size:var(--nb-h1-size);line-height:var(--nb-h1-leading);font-weight:var(--nb-h1-weight);letter-spacing:var(--nb-h1-tracking)`}>{title}</h1>
+                        </div>
+                        {description && (
+                          <p class="text-base leading-7 sm:text-lg sm:leading-7 text-muted-foreground mt-2 mb-2 [text-wrap:pretty]">{description}</p>
+                        )}
+                        <PageActions markdownUrl={markdownUrl} lastUpdated={lastUpdated} class={description ? undefined : "mt-3"}>
+                          {capabilities.mcpUrl && <ConnectMcp />}
+                        </PageActions>
+                      </div>
+                      {(markdownUrl || audience === "human") && (
+                        audience === "human" ? (
+                          <div class="mt-3 mb-6 flex items-center gap-3" role="none">
+                            <div class="h-px flex-1 bg-border"></div>
+                            <Badge text="For humans" variant="success" size="small" class="font-mono uppercase border border-success/15" />
+                            <div class="h-px flex-1 bg-border"></div>
+                          </div>
+                        ) : (
+                          <div class="mt-3 mb-6 hidden min-[74rem]:block h-px w-full bg-border" role="none" />
+                        )
+                      )}
+                      {!description && !markdownUrl && audience !== "human" && <div class="mb-4" />}
+                    </Fragment>
+                  )}
+                </div>
+                <div class="nb-margin-start" data-pagefind-ignore>
+                  <slot name="margin-start" />
+                </div>
+                <div class="nb-margin-body px-4 md:px-6">
+                  <article class:list={["docs-content max-w-none", articleClass]}>
+                    <slot />
+                  </article>
+                  {hasContentFooter ? (
+                    <slot name="content-footer" />
+                  ) : editUrl && (
+                    <div class="mt-8 mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                      <a href={editUrl} class="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors no-underline" target="_blank" rel="noopener">
+                        <Icon name="ph:pencil-simple" class="w-3.5 h-3.5" />
+                        Edit this page
+                      </a>
+                    </div>
+                  )}
+                  <div data-pagefind-ignore>
+                    {hasPagination ? <slot name="pagination" /> : <Pagination prevNext={prevNext} />}
+                  </div>
+                </div>
               </div>
-              {hasPagination ? <slot name="pagination" /> : <Pagination prevNext={prevNext} />}
-            </div>
+            ) : (
+              <div class="mx-auto max-w-(--nb-content-max) px-4 md:px-6 pt-6 pb-12">
+                {versionStatus?.isDeprecated && (
+                  <Banner
+                    variant="caution"
+                    content={
+                      currentSiblingUrl
+                        ? `This is the <strong>${versionStatus.version}</strong> version of the docs and is no longer maintained. The latest version of this page is at <a href="${currentSiblingUrl}">${currentSiblingUrl}</a>.`
+                        : `This is the <strong>${versionStatus.version}</strong> version of the docs and is no longer maintained. See the <a href="${homeHref}">current docs</a> for up-to-date content.`
+                    }
+                  />
+                )}
+                {banner && <Banner content={banner.content} variant={banner.type} dismissible={banner.dismissible} />}
+                <Breadcrumbs items={breadcrumbs} class="pb-2" />
+                <div {...pagefindAttrs}>
+                  {pagefindDeprecated && <span hidden data-pagefind-filter="status:deprecated"></span>}
+                  {hasPageTitle ? (
+                    <slot name="page-title" />
+                  ) : (
+                    <Fragment>
+                      {/* The page header: title, description and page actions, as one styleable part. */}
+                      <div data-slot="page-header" class="mt-6">
+                      <div class="flex items-center gap-3 flex-wrap">
+                        <h1 class="text-foreground mb-0 [overflow-wrap:anywhere] [text-wrap:balance]" style={`font-size:var(--nb-h1-size);line-height:var(--nb-h1-leading);font-weight:var(--nb-h1-weight);letter-spacing:var(--nb-h1-tracking)`}>{title}</h1>
+                      </div>
+                      {description && (
+                        <p class="text-base leading-7 sm:text-lg sm:leading-7 text-muted-foreground mt-2 mb-2 [text-wrap:pretty]">{description}</p>
+                      )}
+                      <PageActions markdownUrl={markdownUrl} lastUpdated={lastUpdated} class={description ? undefined : "mt-3"}>
+                        {capabilities.mcpUrl && <ConnectMcp />}
+                      </PageActions>
+                      </div>
+                      {hasMobileToc && (
+                        <div class="border-border bg-background/95 supports-[backdrop-filter]:bg-background/80 sticky top-(--nb-header-height) z-20 -mx-4 mt-3 mb-6 border-y px-4 py-2 backdrop-blur md:hidden">
+                          <MobileTOC headings={headings} />
+                        </div>
+                      )}
+                      {(markdownUrl || audience === "human") && (
+                        audience === "human" ? (
+                          <div class="mt-3 mb-6 flex items-center gap-3" role="none">
+                            <div class="h-px flex-1 bg-border"></div>
+                            <Badge text="For humans" variant="success" size="small" class="font-mono uppercase border border-success/15" />
+                            <div class="h-px flex-1 bg-border"></div>
+                          </div>
+                        ) : (
+                          <div class={`mt-3 mb-6 h-px w-full bg-border ${hasMobileToc ? "hidden md:block" : ""}`} role="none" />
+                        )
+                      )}
+                      {!description && !markdownUrl && audience !== "human" && <div class="mb-4" />}
+                    </Fragment>
+                  )}
+                  <article class:list={["docs-content max-w-none", articleClass]}>
+                    <slot />
+                  </article>
+                  {hasContentFooter ? (
+                    <slot name="content-footer" />
+                  ) : editUrl && (
+                    <div class="mt-8 mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                      <a href={editUrl} class="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors no-underline" target="_blank" rel="noopener">
+                        <Icon name="ph:pencil-simple" class="w-3.5 h-3.5" />
+                        Edit this page
+                      </a>
+                    </div>
+                  )}
+                </div>
+                {hasPagination ? <slot name="pagination" /> : <Pagination prevNext={prevNext} />}
+              </div>
+            )}
           </main>
 
         </div>
@@ -420,5 +494,57 @@ const hasPagination = Astro.slots.has("pagination");
       };
     });
   </script>
+
+  <style>
+    .nb-margin-layout {
+      display: block;
+    }
+
+    .nb-margin-header,
+    .nb-margin-body {
+      inline-size: 100%;
+      max-inline-size: var(--nb-content-max);
+      margin-inline: auto;
+    }
+
+    .nb-margin-start {
+      display: contents;
+    }
+
+    @media (min-width: 74rem) {
+      .nb-margin-layout {
+        display: grid;
+        grid-template-columns:
+          minmax(11rem, 1fr)
+          minmax(0, var(--nb-content-max))
+          minmax(11rem, 1fr);
+      }
+
+      .nb-margin-header {
+        grid-column: 2;
+        grid-row: 1;
+        margin-inline: 0;
+      }
+
+      .nb-margin-body {
+        grid-column: 2;
+        grid-row: 2;
+        margin-inline: 0;
+      }
+
+      .nb-margin-start {
+        display: block;
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        inline-size: auto;
+        justify-self: end;
+        align-self: start;
+        position: sticky;
+        margin-block-start: -0.4375rem;
+        inset-block-start: calc(var(--nb-header-height) + 1.0625rem);
+        padding-inline: 1rem 2rem;
+      }
+    }
+  </style>
 
 </BaseLayout>
