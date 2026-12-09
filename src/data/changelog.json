@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-09",
+    "title": "Glossary",
+    "href": "/glossary/",
+    "note": "Added assurance case, differential test, domain knowledge, fitness function and model-based test."
+  },
+  {
     "date": "2026-12-04",
     "title": "Glossary",
     "href": "/glossary/",

@@ -1,7 +1,7 @@
 ---
 title: Glossary
 description: Concepts taught in the guide, where each term comes from and which pages teach it.
-lastUpdated: 2026-12-04
+lastUpdated: 2026-12-09
 tableOfContents: false
 ---
 
@@ -18,6 +18,13 @@ In Philip Zeyliger’s decomposition, the three-part setup of an agent: the mode
 
 - Related: [Verification layer](#verification-layer) · [Worklog](#worklog)
 - In the guide: [The Topology of an LLM Agent Loop With Tool Use](/references/topology-of-an-llm-agent-loop/) · [Lauren Tan’s twelve rules for agentic coding](/methods/twelve-rules-for-agentic-coding/) · [Skills](/skills/)
+
+## Assurance case
+
+A structured argument that a system does what is claimed of it—in ISO/IEC 15026’s definition, “a reasoned, auditable artifact” supporting a top-level claim through “systematic argumentation and its underlying evidence and explicit assumptions.” Stating what each piece of evidence establishes, and what remains unverified, stops a passing check from being read as more than it proves.
+
+- Related: [Domain knowledge](#domain-knowledge) · [Oracle](#oracle) · [Proof of work](#proof-of-work) · [Verification layer](#verification-layer)
+- In the guide: [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Choose the right verification layer](/methods/choose-the-right-verification-layer/) · [The Case Against Formal Verification, 50 Years Later](/references/case-against-formal-verification/)
 
 ## Behavioral oracle
 
@@ -104,6 +111,21 @@ The recorded explanation of why a design choice was made, which user need it ser
 - Related: [Poka-yoke](#poka-yoke) · [Theory building](#theory-building) · [Worklog](#worklog)
 - In the guide: [A Rational Design Process: How and Why to Fake It](/references/rational-design-process/) · [Programming as Theory Building](/references/programming-as-theory-building/) · [Give a long task a worklog](/methods/give-a-long-task-a-worklog/)
 
+## Differential test
+
+William M. McKeeman’s technique of giving the same mechanically generated inputs to two or more comparable implementations: when the results differ, “the tester has a candidate for a bug-exposing test.” With agents, a simple correct implementation serves as the reference that an optimised or rewritten version must match.
+
+- Related: [Golden test](#golden-test) · [Oracle](#oracle) · [Property-based test](#property-based-test)
+- In the guide: [Say the right words — Georgios Konstantopoulos](/prompts/say-the-right-words/) · [Karpathy on coding with agents](/references/karpathy-on-coding-with-agents/)
+
+## Domain knowledge
+
+In Pamela Zave and Michael Jackson’s distinction, facts about the world that hold whatever the software does—such as a locked turnstile preventing a push—whose role is “to bridge the gap between requirements and specifications.” Each one is an assumption to validate: when it fails, software can meet its specification and still miss the requirement.
+
+- Also called: Domain assumption
+- Related: [Assurance case](#assurance-case) · [Formal verification](#formal-verification) · [Readback](#readback) · [Requirement](#requirement) · [Specification](#specification)
+- In the guide: [Four Dark Corners of Requirements Engineering](/references/four-dark-corners-of-requirements-engineering/) · [The World and the Machine](/references/the-world-and-the-machine/) · [The Case Against Formal Verification, 50 Years Later](/references/case-against-formal-verification/)
+
 ## End-to-end argument
 
 Jerome H. Saltzer, David P. Reed and David D. Clark’s design principle to place a guarantee where the system has enough information to deliver it. Lower-layer checks can reduce retries, but only the endpoint that knows what was approved and can inspect what arrived can declare the job done.
@@ -131,13 +153,21 @@ The sequence in which user actions, clock ticks, storage writes and async replie
 Giving every pending external request kind—including reads, refreshes and background status calls, not only writes—controlled failure outcomes such as network errors, timeouts, delays or stale-version conflicts alongside happy-path replies. Injecting faults at the boundary exposes stranded states that optimistic mocks hide.
 
 - Related: [Held-promise port](#held-promise-port) · [No-fault control](#no-fault-control) · [Quiet period](#quiet-period) · [Seeded event-order walk](#seeded-event-order-walk) · [Stranded state](#stranded-state)
-- In the guide: [Test event orders on real code](/methods/test-event-orders-on-real-code/) · [Anchor reliability to behavioral oracles, not implementation tests](/methods/behavioral-oracles-for-disposable-code/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Choose the right verification layer](/methods/choose-the-right-verification-layer/) · [Test audit](/skills/test-audit/)
+- In the guide: [Test event orders on real code](/methods/test-event-orders-on-real-code/) · [Executable behavioural oracles for disposable code](/methods/behavioral-oracles-for-disposable-code/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Choose the right verification layer](/methods/choose-the-right-verification-layer/) · [Test audit](/skills/test-audit/)
+
+## Fitness function
+
+Neal Ford, Rebecca Parsons and Patrick Kua’s term for a check on the architecture itself: “An architectural fitness function provides an objective integrity assessment of some architectural characteristic(s).” A lint rule that points to SQL written outside the agreed query layer is one—a boundary the team has named, enforced by a check an agent can run, repair against and rerun.
+
+- Also called: Architectural fitness function
+- Related: [Invariant](#invariant) · [Owner](#owner) · [Poka-yoke](#poka-yoke)
+- In the guide: [Automate agreed rules and surface open decisions](/methods/automate-agreed-rules/) · [Lauren Tan’s twelve rules for agentic coding](/methods/twelve-rules-for-agentic-coding/)
 
 ## Formal verification
 
 Checking stated properties mechanically against a formal model or specification—such as a TLA+ spec checked with Everystate or TLC—to search allowed behaviours within explicit bounds. As Ivan Gavran notes, a proof establishes what holds in the model, leaving open which assumptions connect that model to the live system.
 
-- Related: [Bounded counterexample](#bounded-counterexample) · [Model-to-code drift](#model-to-code-drift) · [Statechart](#statechart) · [Verification layer](#verification-layer)
+- Related: [Bounded counterexample](#bounded-counterexample) · [Domain knowledge](#domain-knowledge) · [Model-to-code drift](#model-to-code-drift) · [Statechart](#statechart) · [Verification layer](#verification-layer)
 - In the guide: [Find implicit state machines with Pstack](/prompts/find-implicit-state-machines/) · [Find timing bugs in a repo](/prompts/find-timing-bugs/) · [The Case Against Formal Verification, 50 Years Later](/references/case-against-formal-verification/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Choose the right verification layer](/methods/choose-the-right-verification-layer/)
 
 ## Functional core, imperative shell
@@ -150,10 +180,10 @@ Separating business decisions from database, network and filesystem calls so det
 
 ## Golden test
 
-An oracle that checks output against a known-good reference—either a fixture’s expected content or a simple correct implementation whose behaviour an optimisation must preserve. Differential testing applies the same idea by running two implementations on the same inputs and closing every divergence.
+An oracle that checks output against a known-good reference—either a fixture’s expected content or a simple correct implementation whose behaviour an optimisation must preserve.
 
-- Related: [Oracle](#oracle) · [Readback](#readback)
-- In the guide: [Say the right words — Georgios Konstantopoulos](/prompts/say-the-right-words/) · [Karpathy on coding with agents](/references/karpathy-on-coding-with-agents/) · [Take a breadboard from sketch to proof](/methods/breadboard-to-proof/)
+- Related: [Differential test](#differential-test) · [Oracle](#oracle) · [Readback](#readback)
+- In the guide: [Karpathy on coding with agents](/references/karpathy-on-coding-with-agents/) · [Take a breadboard from sketch to proof](/methods/breadboard-to-proof/)
 
 ## Heijunka
 
@@ -171,7 +201,7 @@ Cases kept separate from prompt, model or configuration iteration so you can tes
 A scripted dependency port at a module seam where every async request stays pending until the test explicitly resolves or rejects it in any order. Wiring real production logic to held-promise ports lets a deterministic test explore out-of-order replies and mid-flight failures directly.
 
 - Related: [Adapter](#adapter) · [Event order](#event-order) · [Fault injection](#fault-injection) · [Seam](#seam) · [Seeded event-order walk](#seeded-event-order-walk)
-- In the guide: [Test event orders on real code](/methods/test-event-orders-on-real-code/) · [Anchor reliability to behavioral oracles, not implementation tests](/methods/behavioral-oracles-for-disposable-code/) · [Test audit](/skills/test-audit/)
+- In the guide: [Test event orders on real code](/methods/test-event-orders-on-real-code/) · [Executable behavioural oracles for disposable code](/methods/behavioral-oracles-for-disposable-code/) · [Test audit](/skills/test-audit/)
 
 ## Hidden decision
 
@@ -179,7 +209,7 @@ A difficult or changeable design decision—such as storage format, provider pay
 
 - Also called: Information hiding
 - Related: [Blast radius](#blast-radius) · [Deep module](#deep-module) · [Module](#module) · [Owner](#owner) · [Promise](#promise)
-- In the guide: [Design modules around hidden decisions — after David Parnas](/methods/design-modules-around-hidden-decisions/) · [On the Criteria To Be Used in Decomposing Systems into Modules](/references/decomposing-systems-into-modules/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/) · [Anchor reliability to behavioral oracles, not implementation tests](/methods/behavioral-oracles-for-disposable-code/)
+- In the guide: [Design modules around hidden decisions — after David Parnas](/methods/design-modules-around-hidden-decisions/) · [On the Criteria To Be Used in Decomposing Systems into Modules](/references/decomposing-systems-into-modules/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/) · [Executable behavioural oracles for disposable code](/methods/behavioral-oracles-for-disposable-code/)
 
 ## Idempotent
 
@@ -248,6 +278,14 @@ In Matt Pocock’s `codebase-design` vocabulary, what maintainers get from modul
 - Related: [Blast radius](#blast-radius) · [Deep module](#deep-module) · [Depth](#depth) · [Owner](#owner)
 - In the guide: [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/) · [Design modules around hidden decisions — after David Parnas](/methods/design-modules-around-hidden-decisions/) · [Skills](/skills/)
 
+## Model-based test
+
+A test derived from an explicit model of how the system should behave—Mark Utting, Alexander Pretschner and Bruno Legeard describe an approach that “relies on models of a system under test and/or its environment to derive test cases for the system.” Replaying a model checker’s failing sequence through the unchanged implementation is one such test; if it will not replay, the model and the code disagree.
+
+- Also called: MBT
+- Related: [Bounded counterexample](#bounded-counterexample) · [Model-to-code drift](#model-to-code-drift) · [Property-based test](#property-based-test) · [Seeded event-order walk](#seeded-event-order-walk) · [Statechart](#statechart) · [Unchanged-code replay](#unchanged-code-replay)
+- In the guide: [Make stronger testing concrete through history](/prompts/make-testing-concrete-through-history/) · [Find timing bugs in a repo](/prompts/find-timing-bugs/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/)
+
 ## Model-to-code drift
 
 Divergence between a formal model and the implementation it claims to verify, whether from omitted fault steps or later code edits. When a model fails to replay on real code, the mismatch must be investigated; maintained models track drift by hashing only the narrow decision modules they cover.
@@ -282,8 +320,8 @@ Repeating an event-order walk or replay with injected faults disabled to establi
 An observable, falsifiable check chosen before editing that judges whether a user promise holds across a clean boundary, rather than mirroring internal implementation calls. Keeping the verification oracle independent of the code-generation loop lets implementation code be deleted and rewritten safely.
 
 - Also called: Behavioral oracle
-- Related: [Golden test](#golden-test) · [Invariant](#invariant) · [Negative control](#negative-control) · [Promise](#promise) · [Proof of work](#proof-of-work) · [Verification layer](#verification-layer)
-- In the guide: [Five checks before non-trivial work](/prompts/five-checks-before-non-trivial-work/) · [Make stronger testing concrete through history](/prompts/make-testing-concrete-through-history/) · [Prove the thing the user can actually do](/methods/prove-the-user-outcome/) · [Anchor reliability to behavioral oracles, not implementation tests](/methods/behavioral-oracles-for-disposable-code/) · [Choose the right verification layer](/methods/choose-the-right-verification-layer/)
+- Related: [Assurance case](#assurance-case) · [Differential test](#differential-test) · [Golden test](#golden-test) · [Invariant](#invariant) · [Negative control](#negative-control) · [Promise](#promise) · [Proof of work](#proof-of-work) · [Verification layer](#verification-layer)
+- In the guide: [Five checks before non-trivial work](/prompts/five-checks-before-non-trivial-work/) · [Make stronger testing concrete through history](/prompts/make-testing-concrete-through-history/) · [Prove the thing the user can actually do](/methods/prove-the-user-outcome/) · [Executable behavioural oracles for disposable code](/methods/behavioral-oracles-for-disposable-code/) · [Choose the right verification layer](/methods/choose-the-right-verification-layer/)
 
 ## Owner
 
@@ -297,7 +335,7 @@ The single module, record, check or person responsible for a design decision, ru
 
 Changing the system—through types, lint rules, structure or executable checks—so an entire class of mistake becomes impossible or hard to reintroduce, rather than relying on prose reminders or comments.
 
-- Related: [Design rationale](#design-rationale) · [Jidoka](#jidoka) · [Owner](#owner)
+- Related: [Design rationale](#design-rationale) · [Fitness function](#fitness-function) · [Jidoka](#jidoka) · [Owner](#owner)
 - In the guide: [Prevent the error type](/prompts/prevent-the-error-type/) · [Review untested branches](/prompts/review-untested-branches/) · [Lauren Tan’s twelve rules for agentic coding](/methods/twelve-rules-for-agentic-coding/) · [Automate agreed rules and surface open decisions](/methods/automate-agreed-rules/) · [A Rational Design Process: How and Why to Fake It](/references/rational-design-process/)
 
 ## Product description
@@ -326,7 +364,7 @@ A concrete guarantee a caller or user relies on—stating the starting state, ac
 
 Inspectable evidence returned by a worker instead of a prose summary—the exact command, relevant assertions, observed result, environment and any paths not exercised—so a reviewer can verify the claim directly. Popularised in agent workflows by Dax (`@thdxr`).
 
-- Related: [Delegation test](#delegation-test) · [Oracle](#oracle) · [Readback](#readback)
+- Related: [Assurance case](#assurance-case) · [Delegation test](#delegation-test) · [Oracle](#oracle) · [Readback](#readback)
 - In the guide: [Ask for proof of work instead of a summary](/prompts/ask-for-proof-of-work/) · [Five checks before non-trivial work](/prompts/five-checks-before-non-trivial-work/) · [Prove the thing the user can actually do](/methods/prove-the-user-outcome/) · [Take a breadboard from sketch to proof](/methods/breadboard-to-proof/) · [T3 Code with Opus and DeepSeek](/field-reports/t3-code-experiment/)
 
 ## Property-based test
@@ -334,7 +372,7 @@ Inspectable evidence returned by a worker instead of a prose summary—the exact
 A test that checks a stated invariant across many generated inputs rather than a handful of hand-written examples.
 
 - Also called: Property test
-- Related: [Invariant](#invariant) · [Oracle](#oracle) · [Seeded event-order walk](#seeded-event-order-walk)
+- Related: [Differential test](#differential-test) · [Invariant](#invariant) · [Model-based test](#model-based-test) · [Oracle](#oracle) · [Seeded event-order walk](#seeded-event-order-walk)
 - In the guide: [Make stronger testing concrete through history](/prompts/make-testing-concrete-through-history/) · [Give the agent a way to verify its work](/methods/give-the-agent-a-way-to-verify/)
 
 ## Push I/O to the edges
@@ -346,20 +384,20 @@ See [Functional core, imperative shell](#functional-core-imperative-shell).
 A settling window run after random walk steps finish—advancing simulated time with expected background updates continuing and no new faults—before asserting where the screen or state ended up. Paired with faults on every request kind, it catches stranded states that pass every per-step safety rule.
 
 - Related: [Fault injection](#fault-injection) · [Liveness](#liveness) · [Seeded event-order walk](#seeded-event-order-walk) · [Stranded state](#stranded-state)
-- In the guide: [Test event orders on real code](/methods/test-event-orders-on-real-code/) · [Anchor reliability to behavioral oracles, not implementation tests](/methods/behavioral-oracles-for-disposable-code/) · [Choose the right verification layer](/methods/choose-the-right-verification-layer/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Test audit](/skills/test-audit/)
+- In the guide: [Test event orders on real code](/methods/test-event-orders-on-real-code/) · [Executable behavioural oracles for disposable code](/methods/behavioral-oracles-for-disposable-code/) · [Choose the right verification layer](/methods/choose-the-right-verification-layer/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Test audit](/skills/test-audit/)
 
 ## Readback
 
 Fetching and inspecting the persisted or published result from the real destination through the reader’s path, rather than trusting a write’s success response or push receipt. Readback catches silent config drops, stale caches and incomplete handoffs between producer and consumer.
 
-- Related: [End-to-end argument](#end-to-end-argument) · [Golden test](#golden-test) · [Oracle](#oracle) · [Proof of work](#proof-of-work) · [Verification layer](#verification-layer)
+- Related: [Domain knowledge](#domain-knowledge) · [End-to-end argument](#end-to-end-argument) · [Golden test](#golden-test) · [Oracle](#oracle) · [Proof of work](#proof-of-work) · [Verification layer](#verification-layer)
 - In the guide: [Choose the right verification layer](/methods/choose-the-right-verification-layer/) · [End-to-End Arguments in System Design](/references/end-to-end-arguments-in-system-design/) · [Four Dark Corners of Requirements Engineering](/references/four-dark-corners-of-requirements-engineering/) · [The World and the Machine](/references/the-world-and-the-machine/) · [Automate agreed rules and surface open decisions](/methods/automate-agreed-rules/)
 
 ## Requirement
 
 In Pamela Zave and Michael Jackson’s distinction, what we want to happen in the world—as Jackson puts it, “The requirement — that is, the problem — is in the *world*; the *machine* is the solution we construct.” In Elon Musk’s build process, every requirement must also carry a named person so it can be questioned and deleted before being optimised.
 
-- Related: [Demand-side thinking](#demand-side-thinking) · [Promise](#promise) · [Specification](#specification)
+- Related: [Demand-side thinking](#demand-side-thinking) · [Domain knowledge](#domain-knowledge) · [Promise](#promise) · [Specification](#specification)
 - In the guide: [Four Dark Corners of Requirements Engineering](/references/four-dark-corners-of-requirements-engineering/) · [The World and the Machine](/references/the-world-and-the-machine/) · [SpaceX five-step build process](/methods/spacex-five-step-build-process/)
 
 ## Safety
@@ -374,7 +412,7 @@ A “never happens” rule asserting that an invalid state or forbidden action d
 Michael Feathers’s term, used in Matt Pocock’s `codebase-design` vocabulary, for a place where you can alter behaviour without editing in that place—the location where a module’s interface lives. Keeping seams narrow and real (avoiding exports or hooks created only for tests) lets behavioral oracles drive production code directly.
 
 - Related: [Adapter](#adapter) · [Deep module](#deep-module) · [Functional core, imperative shell](#functional-core-imperative-shell) · [Held-promise port](#held-promise-port) · [Interface](#interface)
-- In the guide: [Five checks before non-trivial work](/prompts/five-checks-before-non-trivial-work/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/) · [Anchor reliability to behavioral oracles, not implementation tests](/methods/behavioral-oracles-for-disposable-code/) · [Test audit](/skills/test-audit/)
+- In the guide: [Five checks before non-trivial work](/prompts/five-checks-before-non-trivial-work/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/) · [Executable behavioural oracles for disposable code](/methods/behavioral-oracles-for-disposable-code/) · [Test audit](/skills/test-audit/)
 
 ## Seeded event-order walk
 
@@ -382,7 +420,7 @@ A deterministic test that drives real production logic against held-promise port
 
 - Also called: Event-order walk
 - Related: [Event order](#event-order) · [Fault injection](#fault-injection) · [Held-promise port](#held-promise-port) · [No-fault control](#no-fault-control) · [Property-based test](#property-based-test) · [Quiet period](#quiet-period) · [Statechart](#statechart)
-- In the guide: [Test event orders on real code](/methods/test-event-orders-on-real-code/) · [Anchor reliability to behavioral oracles, not implementation tests](/methods/behavioral-oracles-for-disposable-code/) · [Choose the right verification layer](/methods/choose-the-right-verification-layer/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Test audit](/skills/test-audit/)
+- In the guide: [Test event orders on real code](/methods/test-event-orders-on-real-code/) · [Executable behavioural oracles for disposable code](/methods/behavioral-oracles-for-disposable-code/) · [Choose the right verification layer](/methods/choose-the-right-verification-layer/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Test audit](/skills/test-audit/)
 
 ## Single source of truth
 
@@ -392,14 +430,14 @@ See [Owner](#owner).
 
 In Pamela Zave and Michael Jackson’s distinction, what the software must do at its boundary with the world—a specification *S* delivers a requirement *R* only together with validated domain knowledge *K* (`S, K ⊢ R`). Meeting a specification does not guarantee the user outcome if assumptions about the world fail.
 
-- Related: [Formal verification](#formal-verification) · [Promise](#promise) · [Requirement](#requirement)
+- Related: [Domain knowledge](#domain-knowledge) · [Formal verification](#formal-verification) · [Promise](#promise) · [Requirement](#requirement)
 - In the guide: [Four Dark Corners of Requirements Engineering](/references/four-dark-corners-of-requirements-engineering/) · [The World and the Machine](/references/the-world-and-the-machine/) · [The Case Against Formal Verification, 50 Years Later](/references/case-against-formal-verification/)
 
 ## Statechart
 
 An explicit model of a flow’s states, events and transitions that makes event orders visible and checkable by a model checker. Use one when a timing rule spans multiple actors one test cannot hold, holds only under a stated condition, or requires checking every order within bounds rather than sampling.
 
-- Related: [Blind pass](#blind-pass) · [Bounded counterexample](#bounded-counterexample) · [Event order](#event-order) · [Formal verification](#formal-verification) · [Implicit state machine](#implicit-state-machine) · [Seeded event-order walk](#seeded-event-order-walk)
+- Related: [Blind pass](#blind-pass) · [Bounded counterexample](#bounded-counterexample) · [Event order](#event-order) · [Formal verification](#formal-verification) · [Implicit state machine](#implicit-state-machine) · [Model-based test](#model-based-test) · [Seeded event-order walk](#seeded-event-order-walk)
 - In the guide: [Find implicit state machines with Pstack](/prompts/find-implicit-state-machines/) · [Find timing bugs in a repo](/prompts/find-timing-bugs/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/) · [Choose the right verification layer](/methods/choose-the-right-verification-layer/) · [Skills](/skills/)
 
 ## Stranded state
@@ -407,7 +445,7 @@ An explicit model of a flow’s states, events and transitions that makes event 
 A broken resting state where an interrupted or failed async operation—such as a failed read that is never retried—leaves the screen or flow stuck instead of recovering. Stranded states pass every per-step safety rule unless tests fault reads and assert end-state liveness after a quiet period.
 
 - Related: [Fault injection](#fault-injection) · [Liveness](#liveness) · [Quiet period](#quiet-period) · [Seeded event-order walk](#seeded-event-order-walk)
-- In the guide: [Test event orders on real code](/methods/test-event-orders-on-real-code/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Anchor reliability to behavioral oracles, not implementation tests](/methods/behavioral-oracles-for-disposable-code/)
+- In the guide: [Test event orders on real code](/methods/test-event-orders-on-real-code/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Executable behavioural oracles for disposable code](/methods/behavioral-oracles-for-disposable-code/)
 
 ## Theory building
 
@@ -427,15 +465,15 @@ One complete working path grown and demonstrated end to end before adding more b
 
 Running a candidate failing event sequence through the unchanged implementation’s real entry point with disposable inputs and simulated dependency ports, paired with a no-fault control. It sits between a bounded counterexample in a model and a live app observation.
 
-- Related: [Bounded counterexample](#bounded-counterexample) · [Model-to-code drift](#model-to-code-drift) · [Negative control](#negative-control) · [No-fault control](#no-fault-control)
+- Related: [Bounded counterexample](#bounded-counterexample) · [Model-based test](#model-based-test) · [Model-to-code drift](#model-to-code-drift) · [Negative control](#negative-control) · [No-fault control](#no-fault-control)
 - In the guide: [Find timing bugs in a repo](/prompts/find-timing-bugs/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/)
 
 ## Verification layer
 
 The level of proof matched to the class of failure you need to rule out—choosing among structural simplification, seeded event-order walks, real-browser checks with network delays, deployed readback, production telemetry and formal models so a thorough check in the wrong layer does not create false confidence.
 
-- Related: [End-to-end argument](#end-to-end-argument) · [Formal verification](#formal-verification) · [Oracle](#oracle) · [Readback](#readback) · [Seeded event-order walk](#seeded-event-order-walk)
-- In the guide: [Choose the right verification layer](/methods/choose-the-right-verification-layer/) · [Anchor reliability to behavioral oracles, not implementation tests](/methods/behavioral-oracles-for-disposable-code/) · [Lauren Tan’s twelve rules for agentic coding](/methods/twelve-rules-for-agentic-coding/)
+- Related: [Assurance case](#assurance-case) · [End-to-end argument](#end-to-end-argument) · [Formal verification](#formal-verification) · [Oracle](#oracle) · [Readback](#readback) · [Seeded event-order walk](#seeded-event-order-walk)
+- In the guide: [Choose the right verification layer](/methods/choose-the-right-verification-layer/) · [Executable behavioural oracles for disposable code](/methods/behavioral-oracles-for-disposable-code/) · [Lauren Tan’s twelve rules for agentic coding](/methods/twelve-rules-for-agentic-coding/)
 
 ## Worklog
 
