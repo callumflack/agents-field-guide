@@ -6,6 +6,12 @@
     "note": "Added assurance case, differential test, domain knowledge, fitness function and model-based test."
   },
   {
+    "date": "2026-12-05",
+    "title": "Why I turned off automatic agent memory",
+    "href": "/field-reports/why-i-turned-off-automatic-agent-memory/",
+    "note": "Added two cases where looking up an earlier lesson helped."
+  },
+  {
     "date": "2026-12-04",
     "title": "Glossary",
     "href": "/glossary/",

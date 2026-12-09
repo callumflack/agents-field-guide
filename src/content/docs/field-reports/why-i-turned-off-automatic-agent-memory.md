@@ -1,7 +1,7 @@
 ---
 title: Why I turned off automatic agent memory
 description: I tested whether lessons saved from old chats helped agents on four new tasks.
-lastUpdated: 2026-11-12
+lastUpdated: 2026-12-05
 ---
 
 I built a searchable library of short case records from past coding chats. A record kept what happened, what I corrected, and when the lesson applied. I tried saving those cases automatically and loading relevant ones into later Codex and Pi tasks.
@@ -18,6 +18,14 @@ I ran each task twice in fresh chats with the same model, brief, and project doc
 | Review when a revocation dialog should close | Both reviews required a fresh read showing the revoked access was gone. | 3/3 |
 
 The agent with search found the relevant dialog case and said the buttons would stay put. In the browser, the buttons shifted about 37 pixels in both versions. The check allowed two pixels.
+
+## When looking up a case helped
+
+I was working on `reframe`, a skill for finding new ways to work together. The agent cited my research on learning from past chats. I had to point it back to the actual cases. Once it read them, it revised its proposal. We already had a way to turn a chat into a readable case. The skill could use those cases to ask where I was still carrying information from one task to the next. I asked the agent to build it, then to try it on our cases. Reading the cases changed the proposal. I supplied the nudge.
+
+In a separate trial, a fresh agent was asked to explain my learning playbook through one example. The brief named no case and gave it no search terms. The agent opened an earlier chat and spotted a mistake I’d made clear there. I’d asked for playbooks to live somewhere I could read and edit them, yet the library recording that lesson had itself ended up in a hidden folder. The agent used the case to explain which files needed a visible home. Temporary files recording a run could stay hidden.
+
+That second trial showed the agent could find the lesson and explain where it applied. Its task was to write an explanation. It never had to choose a folder for a new collection, and we didn’t run the same task without lookup. Whether it would make the right storage decision before I intervened is still open.
 
 ## Why I stopped
 
