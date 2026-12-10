@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-10",
+    "title": "Find timing bugs with statecharts",
+    "href": "/methods/find-timing-bugs-with-statecharts/",
+    "note": "Moved the timing investigation procedure here from Prompts."
+  },
+  {
     "date": "2026-12-09",
     "title": "Glossary",
     "href": "/glossary/",

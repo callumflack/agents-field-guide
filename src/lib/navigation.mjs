@@ -25,9 +25,10 @@ export const guideNavigation = [
     "landing": "/prompts/",
     "collapsed": true,
     "items": [
+      "prompts/all",
+      "prompts/research-widely-think-independently",
       "prompts/five-checks-before-non-trivial-work",
       "prompts/say-the-right-words",
-      "prompts/find-timing-bugs",
       "prompts/ask-for-proof-of-work",
       "prompts/find-implicit-state-machines",
       {
@@ -128,6 +129,7 @@ export const guideNavigation = [
 export const categoryGroups = guideNavigation.filter(item => typeof item === 'object' && 'segment' in item);
 
 export const legacyRedirects = {
+  "/prompts/find-timing-bugs": "/methods/find-timing-bugs-with-statecharts/",
   "/external-skills": "/skills/",
   "/external-skills/test-audit": "/skills/test-audit/",
   "/experiments": "/field-reports/",

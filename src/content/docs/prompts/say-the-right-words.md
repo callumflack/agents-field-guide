@@ -3,7 +3,6 @@ title: "Say the right words — Georgios Konstantopoulos"
 description: "“Say the right words” and “Do the simple thing” excerpts."
 ---
 
-<blockquote>
 <p><em><strong>Say the right words.</strong></em></p>
 <p>There seem to be some magic words that make models do the job better:</p>
 <ul>
@@ -34,6 +33,5 @@ description: "“Say the right words” and “Do the simple thing” excerpts."
 <li>Do the simple prompt in a well-setup codebase, and then get out of the way.</li>
 </ul>
 <p>Each new model cycle obliterates customization over the last cycle, so less is more.</p>
-</blockquote>
 
 Source: [Georgios Konstantopoulos — Effective Swarm Riding for Engineers](https://www.paradigm.xyz/writing/swarms).

@@ -1,0 +1,29 @@
+{
+  "reference": "research-widely-think-independently",
+  "sources": [
+    {
+      "title": "do exhaustive research on web, and assume everything is false…",
+      "author": "@gabriel1",
+      "original_url": "https://x.com/gabriel1/status/2129992836871557471",
+      "captured": "2026-12-10",
+      "file": "original.md",
+      "media_type": "text/markdown",
+      "completeness": "Complete supplied raw capture of the post.",
+      "storage": "r2",
+      "remote_url": "https://sources.afg.callum.website/research-widely-think-independently/aab5db99c07622bcb05672a5665237a49476d8eb2821289ebfa1b835abac8053/original.md",
+      "object_key": "research-widely-think-independently/aab5db99c07622bcb05672a5665237a49476d8eb2821289ebfa1b835abac8053/original.md",
+      "sha256": "aab5db99c07622bcb05672a5665237a49476d8eb2821289ebfa1b835abac8053",
+      "bytes": 404
+    }
+  ],
+  "objects": [
+    {
+      "file": "original.md",
+      "key": "research-widely-think-independently/aab5db99c07622bcb05672a5665237a49476d8eb2821289ebfa1b835abac8053/original.md",
+      "url": "https://sources.afg.callum.website/research-widely-think-independently/aab5db99c07622bcb05672a5665237a49476d8eb2821289ebfa1b835abac8053/original.md",
+      "sha256": "aab5db99c07622bcb05672a5665237a49476d8eb2821289ebfa1b835abac8053",
+      "bytes": 404,
+      "content_type": "text/plain; charset=utf-8"
+    }
+  ]
+}

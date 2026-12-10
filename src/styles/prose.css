@@ -467,3 +467,51 @@
     margin-block-start: 3rem;
   }
 }
+
+
+/* The full collection groups each prompt with its credit and separates groups. */
+.docs-content:has(> .prompt-entry) > h2:not([class]) {
+  margin-block-start: 2rem;
+  border-block-start: 1px solid var(--nb-border-strong);
+  padding-block-start: 2rem;
+}
+
+.docs-content .prompt-entry {
+  margin-block-start: 3rem;
+}
+
+.docs-content > h2 + .prompt-entry {
+  margin-block-start: 1.5rem;
+}
+
+.docs-content .prompt-entry > * {
+  margin-block: 0;
+}
+
+.docs-content .prompt-entry > * + * {
+  margin-block-start: 0.75rem;
+}
+
+.docs-content .prompt-entry > h3 + p {
+  margin-block-start: 0.5rem;
+}
+
+.docs-content .prompt-entry .nb-code-figure {
+  margin-block: 0.75rem 0;
+}
+
+.docs-content .prompt-entry > h3 {
+  margin-block: 0;
+}
+
+.docs-content .prompt-source {
+  margin-inline-start: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  color: var(--nb-muted-foreground);
+}
+
+.docs-content .prompt-source a:not([class]) {
+  color: inherit;
+  font-weight: 400;
+}

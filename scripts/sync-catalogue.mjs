@@ -1,6 +1,9 @@
+import { syncPrompts } from './sync-prompts.mjs';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { cataloguePreview, entryExcerpt, categoryEntryHref } from '../src/lib/catalogue.mjs';
 import { categoryGroups, guideSite, legacyRedirects } from '../src/lib/navigation.mjs';
+
+syncPrompts({ check: process.argv.includes('--check') || process.argv.includes('--check-breadcrumbs') });
 
 const docs = new URL('../src/content/docs/', import.meta.url);
 const sections = categoryGroups.map((group) => group.segment.slice(1));

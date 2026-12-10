@@ -42,14 +42,14 @@ The set of implementation files, callers and behaviour that a change or replacem
 An independent investigation run in a fresh chat against the same revision and entry points, with earlier findings, models, faults and issue history withheld. Its value comes from choosing fresh promises, faults and assumptions rather than inheriting the first pass’s framing.
 
 - Related: [Seeded event-order walk](#seeded-event-order-walk) · [Statechart](#statechart) · [Unchanged-code replay](#unchanged-code-replay)
-- In the guide: [Find timing bugs in a repo](/prompts/find-timing-bugs/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/) · [Test event orders on real code](/methods/test-event-orders-on-real-code/)
+- In the guide: [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/) · [Test event orders on real code](/methods/test-event-orders-on-real-code/)
 
 ## Bounded counterexample
 
 A finite sequence of events a model checker finds within its search bounds that breaks a stated rule. It establishes what the model permits—a candidate to investigate by replaying through unchanged code, not yet proof that the running app fails.
 
 - Related: [Formal verification](#formal-verification) · [Model-to-code drift](#model-to-code-drift) · [Statechart](#statechart) · [Unchanged-code replay](#unchanged-code-replay)
-- In the guide: [Find timing bugs in a repo](/prompts/find-timing-bugs/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/)
+- In the guide: [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/)
 
 ## Breadboard
 
@@ -146,7 +146,7 @@ Frederick P. Brooks, Jr.’s distinction between the *essential* difficulty of s
 The sequence in which user actions, clock ticks, storage writes and async replies interleave across waits and callbacks. A feature can pass every ordinary test and still fail when two operations finish in a different order or one fails mid-flight.
 
 - Related: [Fault injection](#fault-injection) · [Held-promise port](#held-promise-port) · [Seeded event-order walk](#seeded-event-order-walk) · [Statechart](#statechart)
-- In the guide: [Find timing bugs in a repo](/prompts/find-timing-bugs/) · [Find implicit state machines with Pstack](/prompts/find-implicit-state-machines/) · [Test event orders on real code](/methods/test-event-orders-on-real-code/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/) · [Choose the right verification layer](/methods/choose-the-right-verification-layer/)
+- In the guide: [Find implicit state machines with Pstack](/prompts/find-implicit-state-machines/) · [Test event orders on real code](/methods/test-event-orders-on-real-code/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/) · [Choose the right verification layer](/methods/choose-the-right-verification-layer/)
 
 ## Fault injection
 
@@ -168,7 +168,7 @@ Neal Ford, Rebecca Parsons and Patrick Kua’s term for a check on the architect
 Checking stated properties mechanically against a formal model or specification—such as a TLA+ spec checked with Everystate or TLC—to search allowed behaviours within explicit bounds. As Ivan Gavran notes, a proof establishes what holds in the model, leaving open which assumptions connect that model to the live system.
 
 - Related: [Bounded counterexample](#bounded-counterexample) · [Domain knowledge](#domain-knowledge) · [Model-to-code drift](#model-to-code-drift) · [Statechart](#statechart) · [Verification layer](#verification-layer)
-- In the guide: [Find implicit state machines with Pstack](/prompts/find-implicit-state-machines/) · [Find timing bugs in a repo](/prompts/find-timing-bugs/) · [The Case Against Formal Verification, 50 Years Later](/references/case-against-formal-verification/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Choose the right verification layer](/methods/choose-the-right-verification-layer/)
+- In the guide: [Find implicit state machines with Pstack](/prompts/find-implicit-state-machines/) · [The Case Against Formal Verification, 50 Years Later](/references/case-against-formal-verification/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Choose the right verification layer](/methods/choose-the-right-verification-layer/)
 
 ## Functional core, imperative shell
 
@@ -269,7 +269,7 @@ In Matt Pocock’s `codebase-design` vocabulary, what callers get from module de
 An “eventually” rule asserting that a flow recovers or reaches its intended terminal state—such as a completed job saving its result instead of staying stuck on a progress screen. Checking liveness requires letting the system settle after faults rather than only checking per-step rules mid-walk.
 
 - Related: [Quiet period](#quiet-period) · [Safety](#safety) · [Seeded event-order walk](#seeded-event-order-walk) · [Stranded state](#stranded-state)
-- In the guide: [Find timing bugs in a repo](/prompts/find-timing-bugs/) · [Test event orders on real code](/methods/test-event-orders-on-real-code/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/)
+- In the guide: [Test event orders on real code](/methods/test-event-orders-on-real-code/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/)
 
 ## Locality
 
@@ -284,14 +284,14 @@ A test derived from an explicit model of how the system should behave—Mark Utt
 
 - Also called: MBT
 - Related: [Bounded counterexample](#bounded-counterexample) · [Model-to-code drift](#model-to-code-drift) · [Property-based test](#property-based-test) · [Seeded event-order walk](#seeded-event-order-walk) · [Statechart](#statechart) · [Unchanged-code replay](#unchanged-code-replay)
-- In the guide: [Make stronger testing concrete through history](/prompts/make-testing-concrete-through-history/) · [Find timing bugs in a repo](/prompts/find-timing-bugs/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/)
+- In the guide: [Make stronger testing concrete through history](/prompts/make-testing-concrete-through-history/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/)
 
 ## Model-to-code drift
 
 Divergence between a formal model and the implementation it claims to verify, whether from omitted fault steps or later code edits. When a model fails to replay on real code, the mismatch must be investigated; maintained models track drift by hashing only the narrow decision modules they cover.
 
 - Related: [Bounded counterexample](#bounded-counterexample) · [Formal verification](#formal-verification) · [Seeded event-order walk](#seeded-event-order-walk) · [Unchanged-code replay](#unchanged-code-replay)
-- In the guide: [Find timing bugs in a repo](/prompts/find-timing-bugs/) · [Choose the right verification layer](/methods/choose-the-right-verification-layer/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/) · [Test event orders on real code](/methods/test-event-orders-on-real-code/)
+- In the guide: [Choose the right verification layer](/methods/choose-the-right-verification-layer/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/) · [Test event orders on real code](/methods/test-event-orders-on-real-code/)
 
 ## Module
 
@@ -313,7 +313,7 @@ Running a check against the unfixed code or a deliberately broken variant to con
 Repeating an event-order walk or replay with injected faults disabled to establish that the flow succeeds without the fault and to separate ordinary ordering races from fault-handling failures.
 
 - Related: [Fault injection](#fault-injection) · [Negative control](#negative-control) · [Seeded event-order walk](#seeded-event-order-walk) · [Unchanged-code replay](#unchanged-code-replay)
-- In the guide: [Find timing bugs in a repo](/prompts/find-timing-bugs/) · [Test event orders on real code](/methods/test-event-orders-on-real-code/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/)
+- In the guide: [Test event orders on real code](/methods/test-event-orders-on-real-code/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/)
 
 ## Oracle
 
@@ -358,7 +358,7 @@ Spreading the quantity and mix of work over time to meet demand while reducing t
 A concrete guarantee a caller or user relies on—stating the starting state, action and observable outcome, or what a boundary contract commits to. Questioning every promise separates guarantees callers actually need from incidental details of one implementation.
 
 - Related: [Interface](#interface) · [Invariant](#invariant) · [Oracle](#oracle) · [Owner](#owner) · [Requirement](#requirement)
-- In the guide: [Find timing bugs in a repo](/prompts/find-timing-bugs/) · [Prove the thing the user can actually do](/methods/prove-the-user-outcome/) · [Design modules around hidden decisions — after David Parnas](/methods/design-modules-around-hidden-decisions/) · [Automate agreed rules and surface open decisions](/methods/automate-agreed-rules/) · [Take a breadboard from sketch to proof](/methods/breadboard-to-proof/)
+- In the guide: [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Prove the thing the user can actually do](/methods/prove-the-user-outcome/) · [Design modules around hidden decisions — after David Parnas](/methods/design-modules-around-hidden-decisions/) · [Automate agreed rules and surface open decisions](/methods/automate-agreed-rules/) · [Take a breadboard from sketch to proof](/methods/breadboard-to-proof/)
 
 ## Proof of work
 
@@ -405,7 +405,7 @@ In Pamela Zave and Michael Jackson’s distinction, what we want to happen in th
 A “never happens” rule asserting that an invalid state or forbidden action does not occur at any step of an execution. Per-step safety checks alone can still pass when a flow stalls in a stranded state, so they pair with liveness checks.
 
 - Related: [Invariant](#invariant) · [Liveness](#liveness) · [Seeded event-order walk](#seeded-event-order-walk) · [Statechart](#statechart)
-- In the guide: [Find timing bugs in a repo](/prompts/find-timing-bugs/) · [Test event orders on real code](/methods/test-event-orders-on-real-code/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/)
+- In the guide: [Test event orders on real code](/methods/test-event-orders-on-real-code/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/)
 
 ## Seam
 
@@ -438,7 +438,7 @@ In Pamela Zave and Michael Jackson’s distinction, what the software must do at
 An explicit model of a flow’s states, events and transitions that makes event orders visible and checkable by a model checker. Use one when a timing rule spans multiple actors one test cannot hold, holds only under a stated condition, or requires checking every order within bounds rather than sampling.
 
 - Related: [Blind pass](#blind-pass) · [Bounded counterexample](#bounded-counterexample) · [Event order](#event-order) · [Formal verification](#formal-verification) · [Implicit state machine](#implicit-state-machine) · [Model-based test](#model-based-test) · [Seeded event-order walk](#seeded-event-order-walk)
-- In the guide: [Find implicit state machines with Pstack](/prompts/find-implicit-state-machines/) · [Find timing bugs in a repo](/prompts/find-timing-bugs/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/) · [Choose the right verification layer](/methods/choose-the-right-verification-layer/) · [Skills](/skills/)
+- In the guide: [Find implicit state machines with Pstack](/prompts/find-implicit-state-machines/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/) · [Choose the right verification layer](/methods/choose-the-right-verification-layer/) · [Skills](/skills/)
 
 ## Stranded state
 
@@ -466,7 +466,7 @@ One complete working path grown and demonstrated end to end before adding more b
 Running a candidate failing event sequence through the unchanged implementation’s real entry point with disposable inputs and simulated dependency ports, paired with a no-fault control. It sits between a bounded counterexample in a model and a live app observation.
 
 - Related: [Bounded counterexample](#bounded-counterexample) · [Model-based test](#model-based-test) · [Model-to-code drift](#model-to-code-drift) · [Negative control](#negative-control) · [No-fault control](#no-fault-control)
-- In the guide: [Find timing bugs in a repo](/prompts/find-timing-bugs/) · [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/)
+- In the guide: [Find timing bugs with statecharts](/methods/find-timing-bugs-with-statecharts/) · [Investigate a system before changing it](/methods/investigate-a-system-before-changing-it/)
 
 ## Verification layer
 
