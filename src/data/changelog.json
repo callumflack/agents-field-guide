@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-11",
+    "title": "All prompts on one page",
+    "href": "/prompts/all/",
+    "note": "Standardised descriptions, author credits and copyable prompt blocks."
+  },
+  {
     "date": "2026-12-10",
     "title": "Find timing bugs with statecharts",
     "href": "/methods/find-timing-bugs-with-statecharts/",

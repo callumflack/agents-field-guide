@@ -20,7 +20,7 @@ Only an explicit request for original writing, interpretation or adaptation perm
 - Use the category groups in `src/lib/navigation.mjs`, the shared executable navigation owner. The build checks content paths, catalogue URLs and rendered breadcrumbs together. Open the canonical entry and follow its category breadcrumb.
 - Give each index bullet a linked title and a short description governed by the navigation metadata rule above. Keep the whole bullet within three lines on the rendered homepage and check the wrapping in the browser. If it is too long, shorten the metadata without rewriting the source. Add a full stop after the title if it has no closing punctuation.
 - Keep homepage search suggestions above the generated catalogue marker. Shortcut rows belong only beneath the homepage search; use the existing headings on other pages. Give playbooks and field reports their own category entries. Link an existing report to a playbook only when their relationship is explicit in the supplied material or requested by Callum.
-- Give each reusable prompt one page. Include the exact prompt and its source. Add its URL to the appropriate group in `src/content/docs/prompts/index.md`, then run `npm run catalogue:sync`; this also generates `/prompts/all/` from the full entry bodies in index order. The build rejects an unlisted prompt or a stale full page. Include a when-to-use sentence only if supplied by the source or explicitly requested by Callum; do not invent one. Adapt only when Callum explicitly asks, and label the adaptation. Link to the prompt wherever an existing experiment uses it.
+- Give each reusable prompt one page with its exact wording and source. For filing, selecting and presenting prompt entries, follow [Prompts](#prompts). Adapt only when Callum explicitly asks, and label the adaptation. Link to the prompt wherever an existing experiment uses it.
 - Keep full author credit on the entry page, with a link to the original source. Include an author’s name in a page or catalogue title when it helps readers recognise or find the work, as in “Lauren Tan’s twelve rules for agentic coding”. Use this selectively; keep descriptions focused on the material. Keep dates out of catalogue entries and standalone date lines. The page header supplies the update date and the original source carries its publication date.
 - Preview status belongs only in Field reports; never add it elsewhere, including for a localhost review. Put a field report's status in italics immediately after the title, before the description in the catalogue or on its own line on the entry page. Use *In progress* for ongoing trials.
 - List experiments under Field reports. Put ideas and work in progress first, followed by completed, stopped, and rejected reports. Give each requested experiment one page. Reproduce supplied reports and source excerpts verbatim. Writing a new report or adding results requires Callum's explicit request and supplied or observed evidence; do not infer experiences or outcomes. Keep authors and their contributions distinct.
@@ -33,6 +33,34 @@ Only an explicit request for original writing, interpretation or adaptation perm
 - When actionable links are scattered through a substantial procedure, add a short purpose-to-resource list at the end for returning readers. Retain inline links for people learning the method. Name the list for its contents, such as Tools and skills or Tools and prompts. Use it where it saves searching; a short page with one obvious resource needs no extra list.
 
 Use the [external skills inventory procedure](external-skills-inventory.md) to refresh the public collection links.
+
+## Prompts
+
+Each prompt has an individual page for the complete source, context and provenance. `/prompts/all/` is a curated view for scanning and copying; it uses the group index's order and groups, rather than transcribing whole page bodies. A procedure directing a complete investigation belongs in Playbooks, with the old URL redirected when moved.
+
+For the full-page overview:
+
+1. Use the same order for every entry: linked title, one short description followed immediately by a compact author credit, then the runnable prompt. The title links to the individual page; the author's name links to the source. Keep adaptation or rewording credit explicit.
+2. Select the actual runnable instruction verbatim. Use copyable code blocks, including when the source embeds an instruction in an anecdote or quotation. Collections use grouped code blocks in a list.
+3. Keep context, reading lists, benchmark caveats, archive links and full provenance on the individual page. The overview's metadata introduces no “Source:”, “Original post” or archive-link labels, Draft status, or redundant “The prompt” heading.
+4. Group title, description and credit together; keep the prompt close to that header. Leave clearly more space before the next entry and a visible boundary between groups. Author credit continues the description with ordinary word spacing, without an added CSS margin. Use the site's heading tokens.
+
+`src/data/prompt-overview.json` records each overview entry's description, author, source and deliberate prompt selections; it can also supply a shorter overview title. Write concise, source-grounded navigation copy. Selecting what is runnable and what context is necessary requires reading the source; the generator must not guess from paragraph position, link wording or length.
+
+After creating the individual page and adding its URL to the appropriate group in `src/content/docs/prompts/index.md`, add its overview record. Select a 1-based text code block (`"block": 1`) or an exact source substring (`"excerpt": "…"`); excerpts preserve punctuation, case, whitespace and wording. Multiple selections can carry a `group` label. For example:
+
+```json
+{
+  "restate-the-goal": {
+    "description": "Check that the agent understood your goal before it starts.",
+    "author": "lauren (@poteto)",
+    "source": "https://x.com/poteto/status/2110602749289377802",
+    "prompts": [{ "block": 1 }]
+  }
+}
+```
+
+Run `npm run catalogue:sync`. The build rejects missing or orphaned records, missing prompt blocks, changed source excerpts and stale generated output. Its rendered overview check verifies entry structure, author/source placement and exact prompt text, and rejects quote blocks, extra prose and prompt subheadings. Inspect the full rendered page across short prompts, long prompts and collections: checks enforce the structure and source fidelity; a reader still judges selection and typographic grouping. Keep the private catalogue and shared source edits aligned under the edition rules above.
 
 ## Glossary
 

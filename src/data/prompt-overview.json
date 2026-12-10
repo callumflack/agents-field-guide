@@ -1,0 +1,356 @@
+{
+  "five-checks-before-non-trivial-work": {
+    "description": "Run them in your head in 5 seconds.",
+    "author": "Field Guide",
+    "source": "https://afg.callum.website/prompts/five-checks-before-non-trivial-work/",
+    "prompts": [
+      {
+        "excerpt": "1. **Real pain?** Does live data show users hit this — or am I guessing?\n2. **Clean seam?** Can a 100-line test drive this directly — or is the code too tangled?\n3. **Cheapest oracle?** Run the smallest check that can fail first (before TLA+ or prose).\n4. **State my hunch.** Name what I doubt; demand a falsifiable test, not a summary.\n5. **One job, earned.** Close delivery on merge; wait for a second real case before writing new docs."
+      }
+    ]
+  },
+  "say-the-right-words": {
+    "description": "Prompt examples from “Effective Swarm Riding for Engineers”.",
+    "author": "Georgios Konstantopoulos",
+    "source": "https://www.paradigm.xyz/writing/swarms",
+    "prompts": [
+      {
+        "group": "Hillclimbing",
+        "excerpt": "Make this 10x faster"
+      },
+      {
+        "group": "Hillclimbing",
+        "excerpt": "Measure and redesign for optimal IO, Mem and CPU utilization based on all our historical data"
+      },
+      {
+        "group": "Hillclimbing",
+        "excerpt": "Differentially test this with and close all gaps"
+      },
+      {
+        "group": "Hillclimbing",
+        "excerpt": "Using TigerStyle reimplement in"
+      },
+      {
+        "group": "Superpowered-Find And Replace prompts",
+        "excerpt": "find all implicit state machines in my code, encode all correct states in the typesystem, and eliminate bug categories at compile time"
+      },
+      {
+        "group": "Superpowered-Find And Replace prompts",
+        "excerpt": "find shared state patterns in my code and replace them with lock-free alternatives using the tokio actor pattern"
+      },
+      {
+        "group": "Superpowered-Find And Replace prompts",
+        "excerpt": "find all sequential async calls and replace with tokio::join"
+      },
+      {
+        "group": "Superpowered-Find And Replace prompts",
+        "excerpt": "add otel observability and measure all my bottlenecks e2e by component"
+      },
+      {
+        "excerpt": "I am stepping away for 8hrs, believe in yourself"
+      }
+    ],
+    "title": "Say the right words"
+  },
+  "ask-for-proof-of-work": {
+    "description": "Ask a worker for evidence you can inspect.",
+    "author": "Dax (@thdxr)",
+    "source": "https://x.com/thdxr/status/2118755687274532893",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "find-implicit-state-machines": {
+    "description": "Model each subsystem and chart its key flows.",
+    "author": "Lauren (@poteto)",
+    "source": "https://x.com/poteto/status/2119521036660314339",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "review-untested-branches": {
+    "description": "Decide which checks need tests and which states the types can rule out.",
+    "author": "Callum Flack",
+    "source": "https://afg.callum.website/prompts/review-untested-branches/",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "separate-decisions-from-effects": {
+    "description": "Review logic that is difficult to test without external dependencies.",
+    "author": "Adapted from Jussi (@jussisaur)",
+    "source": "https://x.com/jussisaur/status/2124089969413349738",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "outsource-to-a-human": {
+    "description": "Test what it would take to hand off the work.",
+    "author": "Gwern Branwen",
+    "source": "https://gwern.net/blog/2024/outsourcing",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "restate-the-goal": {
+    "description": "Check that the agent understood your goal before it starts.",
+    "author": "lauren (@poteto)",
+    "source": "https://x.com/poteto/status/2110602749289377802",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "find-a-better-method": {
+    "description": "Reconsider the method you assumed the work required.",
+    "author": "Adapted from Felix Rieseberg",
+    "source": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "read-for-inspiration": {
+    "description": "Read books and essays before settling on an approach.",
+    "author": "Fabian Stelzer (@fabianstelzer)",
+    "source": "https://x.com/fabianstelzer/status/2121876478304415929",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "research-widely-think-independently": {
+    "description": "A prompt for a really hard open ended task.",
+    "author": "@gabriel1",
+    "source": "https://x.com/gabriel1/status/2129992836871557471",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ],
+    "title": "Do exhaustive research on web"
+  },
+  "design-a-system-to-do-the-work": {
+    "description": "Reframe a task as a system to build.",
+    "author": "@komorama",
+    "source": "https://x.com/komorama/status/2120217991271084180",
+    "prompts": [
+      {
+        "excerpt": "design a system to win Factorio"
+      }
+    ]
+  },
+  "what-is-worth-building-now": {
+    "description": "Look for work that became practical as the cost changed.",
+    "author": "Adapted from Dan Luu",
+    "source": "https://danluu.com/ambitious/",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "deeper-without-bigger": {
+    "description": "Ask what better practice would add to the same task.",
+    "author": "Reworded from Shardul (@shardiban)",
+    "source": "https://x.com/shardiban/status/2111186105496482014",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "best-next-question": {
+    "description": "Get the question that would move the work forward.",
+    "author": "Callum Flack",
+    "source": "https://x.com/callumflack/status/2110698520990912754",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "half-the-code": {
+    "description": "Ask for a smaller implementation of the same thing.",
+    "author": "Julik Tarkhanov",
+    "source": "https://x.com/juliknl/status/2110671230688752041",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "stay-at-the-frontier": {
+    "description": "Resolve the decisions you can see now.",
+    "author": "Matt Pocock",
+    "source": "https://x.com/mattpocockuk/status/2067965196618895564",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "brittle-and-durable": {
+    "description": "Compare a fragile fix with one that will hold up.",
+    "author": "Alex Hillman",
+    "source": "https://x.com/alexhillman/status/2099685884593348634",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "audit-the-bottlenecks": {
+    "description": "Use the last day of work to identify what slowed you down.",
+    "author": "Kun Chen (@kunchenguid)",
+    "source": "https://x.com/kunchenguid/status/2112245086725841047",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "abundant-bounded-labour": {
+    "description": "Look for work you can split into simple tasks.",
+    "author": "Zack Korman",
+    "source": "https://x.com/ZackKorman/status/1599317547509108736",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "the-trusted-clone": {
+    "description": "Imagine handing off today’s work to see what you would choose next.",
+    "author": "Visakan Veerasamy",
+    "source": "https://x.com/visakanv/status/2032311934989819984",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "ten-times-the-agency": {
+    "description": "Surface requests you are holding back.",
+    "author": "Jonny Miller",
+    "source": "https://x.com/jonnym1ller/status/2096786649149825058",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "aversion-as-a-pointer": {
+    "description": "Identify what you would have to let go of to solve the problem differently.",
+    "author": "Callum Flack",
+    "source": "https://www.callum.website/prompt-framing",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "smallest-real-thing": {
+    "description": "Find the smallest thing another person can actually try.",
+    "author": "Callum Flack, after Ronan Berder",
+    "source": "https://ronanberder.com/",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "prevent-the-error-type": {
+    "description": "Change the system so the same class of mistake is hard to make.",
+    "author": "Nate Berkopec",
+    "source": "https://x.com/nateberkopec/status/2110596035236200917",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "rethink-architecture-through-bugfixes": {
+    "description": "Use recent bugfixes to reconsider architecture and features.",
+    "author": "Steve Ruiz",
+    "source": "https://x.com/steveruizok/status/2124233664326467953",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "make-testing-concrete-through-history": {
+    "description": "Use past bugs to find better tests.",
+    "author": "Eric Clemmons",
+    "source": "https://x.com/ericclemmons/status/2117833089472684131",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "learn-from-performance-patches": {
+    "description": "Use real JavaScript and CSS fixes to find performance improvements for your repo.",
+    "author": "@kurtextrem",
+    "source": "https://x.com/kurtextrem/status/2124908333505139054",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "what-would-have-to-be-true": {
+    "description": "Name the conditions a proposal depends on.",
+    "author": "Roger Martin",
+    "source": "https://www.callum.website/prompt-framing",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "what-would-make-this-wrong": {
+    "description": "Name the evidence that would overturn your conclusion.",
+    "author": "Josh Defilippi",
+    "source": "https://x.com/JoshDefilippi/status/2110601718815981570",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "similar-cases-different-decisions": {
+    "description": "Find the distinction behind two different decisions.",
+    "author": "Callum Flack",
+    "source": "https://www.callum.website/prompt-framing",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
+  "make-the-miss-visible": {
+    "description": "Ask what evidence would change the decision on its own.",
+    "author": "Callum Flack",
+    "source": "https://www.callum.website/prompt-framing",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  }
+}
