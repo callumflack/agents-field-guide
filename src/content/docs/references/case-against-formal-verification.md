@@ -1,4 +1,5 @@
 ---
+referenceForm: authored
 title: "The Case Against Formal Verification, 50 Years Later"
 lastUpdated: 2026-11-11
 ---

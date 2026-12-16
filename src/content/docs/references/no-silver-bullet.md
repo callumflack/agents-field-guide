@@ -1,4 +1,5 @@
 ---
+referenceForm: authored
 title: No Silver Bullet — Essence and Accidents of Software Engineering
 description: Paper on essential and accidental software difficulties.
 sidebar:

@@ -1,4 +1,5 @@
 ---
+referenceForm: authored
 title: Breadboards and fat-marker sketches
 description: Flow, layout and the circuit analogy.
 draft: true

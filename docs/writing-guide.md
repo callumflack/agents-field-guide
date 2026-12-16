@@ -1,18 +1,23 @@
 # Writing the Field Guide
 
-The Field Guide stores source material verbatim. When Callum asks to add an article, process, prompt, quote or notes, reproduce the requested material in its original wording. An instruction to add something is not permission to rewrite, summarise, interpret or expand it. This applies in every category and in both editions.
+File requested sources verbatim in both editions unless Callum explicitly asks for summary, interpretation, adaptation or original writing. Preserve wording, emphasis, order and meaning; keep source text and Callum’s notes separately attributed. Do not add explanations, examples, applications or recommendations to a filing request. Ask when the requested source or extent is unclear.
 
-When Callum explicitly asks to edit, rewrite, interpret or add content, do that work within his requested scope. The verbatim rule is the default for filing sources, not a reason to refuse an explicitly requested change.
+Filing permits presentation formatting, navigation and factual source metadata. Titles and descriptions must be literal descriptions or verbatim excerpts, without inferred benefits. Keep author, medium, original URL and relevant dates; include video timestamps and duration when available. When listing sources, put the original before Callum’s notes—this is citation order, not placement above the content. Compare filed text with its source before finishing.
 
-Do not add explanations, examples, conclusions, recommendations, agent applications or other content unless Callum explicitly requests it. Existing authored pages, category names, templates and historical plans do not authorize new writing. Preserve the distinction between the original source and Callum's own notes; reproduce each verbatim with its own attribution.
+## Reference examples
 
-Filing a source permits only presentation formatting, category registration, navigation links and factual source metadata: title, author, medium, URL, dates, video duration and timestamps. Formatting may change heading levels or link destinations needed for the site, but must preserve wording, emphasis, order and meaning. Do not silently correct, condense or combine source passages. If the requested source or extent cannot be established, ask; do not reconstruct missing text.
+Start here for reference work. Choose by what Callum asked for, then open the matching example’s rendered page and source before editing.
 
-Frontmatter descriptions and catalogue descriptions are navigation metadata, not an exception allowing interpretation. Use a verbatim source excerpt or a literal description of the material present, such as “Five steps and the author's notes.” Do not infer benefits, use cases, applications or recommendations. Compare the reproduced text with the source before finishing, and check that metadata introduces no such claims.
+| Request | Approved example | What to follow |
+| --- | --- | --- |
+| File a short source verbatim (the default) | [Learn new words](../src/content/docs/references/learn-new-words.md) · [rendered page](https://afg.callum.website/references/learn-new-words/) | Title and literal description; exact source text and compact list; simple linked author credit at the bottom. No added author heading or divider. |
+| Explicitly summarise or interpret a source | [Karpathy on coding with agents](../src/content/docs/references/karpathy-on-coding-with-agents.md) · [rendered page](https://afg.callum.website/references/karpathy-on-coding-with-agents/) | Title and description; opening attribution that identifies the summary; meaningful sections and explanatory prose; verbatim quotations distinguished from the summary. |
 
-Link the original source first, then Callum's notes or article when applicable. Identify the actual medium and title; for video, include the relevant timestamp and duration when available.
+Use the local preview for unpublished examples. These are presentation examples, not permission to rewrite: the Karpathy page does not authorize summarising a filing request. For longer original references, see [Copy and structure for requested original writing](#copy-and-structure-for-requested-original-writing).
 
-Only an explicit request for original writing, interpretation or adaptation permits that work, within the requested scope. Keep it separate from verbatim source material and label its authorship or adaptation. Permission for one entry does not extend to another. Catalogue maintenance or a request to add a source is not a request for original writing.
+Every reference declares `referenceForm: verbatim-short` or `referenceForm: authored` in frontmatter; this describes its presentation, not write authorization. The build rejects missing forms. For `verbatim-short`, it checks a description, source-manifest provenance, compact lists, descriptive links, one author credit at the end, and no body headings or dividers. `npm run test:references` exercises the original failure patterns.
+
+Before review, compare the new render with the chosen example at the same viewport width. Source fidelity, the appropriate form and visual fit still require judgment; these checks do not establish them.
 
 - Include a technique, tool, or prompt as Field Guide guidance only after Callum has tried it himself, unless he explicitly approves an exception. Keep untried candidates in the private KB.
 - Give every major group an index. Use one top-level bullet per entry on the category page, then run `npm run catalogue:sync`. The homepage shows the first six entries in each category. If there are more, a direct **View all** link opens the category page. There is no inline expansion. The generator reads actual top-level entries in source order, never a separate homepage list. Skills descriptions use their first sentence. The build checks that the catalogue is current; `npm run test:catalogue` checks source extraction and excerpts.

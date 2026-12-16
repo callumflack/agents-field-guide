@@ -1,4 +1,5 @@
 ---
+referenceForm: authored
 title: Four Dark Corners of Requirements Engineering
 description: How a software specification, together with facts about the world, delivers a requirement.
 ---

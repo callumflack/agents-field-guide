@@ -1,4 +1,5 @@
 ---
+referenceForm: authored
 title: End-to-End Arguments in System Design
 description: Paper on where functions belong in layered systems.
 ---

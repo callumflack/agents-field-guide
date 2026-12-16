@@ -1,4 +1,5 @@
 ---
+referenceForm: authored
 title: "Towards Self-Driving Codebases"
 lastUpdated: 2026-11-11
 ---

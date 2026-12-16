@@ -1,4 +1,5 @@
 ---
+referenceForm: authored
 title: What Toyota reveals about organising agents
 description: Production flow, exposed problems and practical help.
 ---

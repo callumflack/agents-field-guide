@@ -6,6 +6,7 @@ tableOfContents: false
 
 ## Coding with agents
 
+- [Learn new words](/references/learn-new-words/). Twelve terms from Lauren Tan.
 - [Karpathy on coding with agents](/references/karpathy-on-coding-with-agents/). Assumptions, complexity, scope and checkable outcomes when coding with agents.
 - [Towards Self-Driving Codebases](/references/towards-self-driving-codebases/). Give agents a way to run and test their changes.
 - [The Topology of an LLM Agent Loop With Tool Use](/references/topology-of-an-llm-agent-loop/). Cost and access across agent setups.

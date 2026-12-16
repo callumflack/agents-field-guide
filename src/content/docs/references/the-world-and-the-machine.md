@@ -1,4 +1,5 @@
 ---
+referenceForm: authored
 title: The World and the Machine
 description: Paper on the relationship between software and the world it serves.
 ---

@@ -1,4 +1,5 @@
 ---
+referenceForm: authored
 title: 'A Rational Design Process: How and Why to Fake It'
 description: Paper on design documentation and rejected alternatives.
 sidebar:

@@ -1,4 +1,5 @@
 ---
+referenceForm: authored
 title: The Power of Ten
 description: Ten rules for making safety-critical C easier to verify.
 lastUpdated: 2026-11-30

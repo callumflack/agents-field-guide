@@ -1,4 +1,5 @@
 ---
+referenceForm: authored
 title: Karpathy on coding with agents
 description: Assumptions, complexity, scope and checkable outcomes when coding with agents.
 lastUpdated: 2026-12-01

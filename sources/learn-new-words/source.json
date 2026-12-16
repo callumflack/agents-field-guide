@@ -1,0 +1,28 @@
+{
+  "title": "Learn new words",
+  "captured": "2026-12-16",
+  "capture_note": "Text preserved from KB captures dated 2026-12-03; original posts not re-fetched.",
+  "sources": [
+    {
+      "title": "learn new words. you can only ask for what you can imagine",
+      "author": "Lauren Tan (@poteto)",
+      "file": "01-lauren-tan.txt",
+      "original_url": "https://x.com/poteto/status/2128224903812006072",
+      "storage": "r2",
+      "remote_url": "https://sources.afg.callum.website/learn-new-words/34627863fdfc93490892b6adde16e56c1400f8b258e866d485853619c3af0823/01-lauren-tan.txt",
+      "object_key": "learn-new-words/34627863fdfc93490892b6adde16e56c1400f8b258e866d485853619c3af0823/01-lauren-tan.txt",
+      "sha256": "34627863fdfc93490892b6adde16e56c1400f8b258e866d485853619c3af0823",
+      "bytes": 539
+    }
+  ],
+  "objects": [
+    {
+      "file": "01-lauren-tan.txt",
+      "key": "learn-new-words/34627863fdfc93490892b6adde16e56c1400f8b258e866d485853619c3af0823/01-lauren-tan.txt",
+      "url": "https://sources.afg.callum.website/learn-new-words/34627863fdfc93490892b6adde16e56c1400f8b258e866d485853619c3af0823/01-lauren-tan.txt",
+      "sha256": "34627863fdfc93490892b6adde16e56c1400f8b258e866d485853619c3af0823",
+      "bytes": 539,
+      "content_type": "text/plain; charset=utf-8"
+    }
+  ]
+}

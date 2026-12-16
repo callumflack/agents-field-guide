@@ -1,4 +1,5 @@
 ---
+referenceForm: authored
 title: Demand-side thinking
 description: Circumstances, desired progress and the solutions that fit.
 ---

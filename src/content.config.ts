@@ -11,6 +11,7 @@ export const collections = {
         // Nimbus docs are agent-friendly by default. Set `audience: human`
         // to flag a page that's written primarily for human readers.
         audience: z.literal("human").optional(),
+        referenceForm: z.enum(["verbatim-short", "authored"]).optional(),
       },
     }),
   ),

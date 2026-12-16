@@ -1,4 +1,5 @@
 ---
+referenceForm: authored
 title: On the Criteria To Be Used in Decomposing Systems into Modules
 description: Paper on criteria for decomposing systems into modules.
 sidebar:

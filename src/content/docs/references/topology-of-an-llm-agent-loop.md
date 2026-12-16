@@ -1,4 +1,5 @@
 ---
+referenceForm: authored
 title: "The Topology of an LLM Agent Loop With Tool Use"
 lastUpdated: 2026-11-11
 ---

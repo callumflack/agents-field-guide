@@ -84,6 +84,7 @@ export const guideNavigation = [
     "landing": "/references/",
     "collapsed": true,
     "items": [
+      "references/learn-new-words",
       "references/karpathy-on-coding-with-agents",
       "references/towards-self-driving-codebases",
       "references/topology-of-an-llm-agent-loop",

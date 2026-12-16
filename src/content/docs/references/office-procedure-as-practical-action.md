@@ -1,4 +1,5 @@
 ---
+referenceForm: authored
 title: 'Office Procedure as Practical Action: Models of Work and System Design'
 description: Paper on how office workers carry out procedures in practice.
 sidebar:

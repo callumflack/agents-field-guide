@@ -1,4 +1,5 @@
 ---
+referenceForm: authored
 title: Production leveling
 description: "Follow-on to Toyota: volume, mix, changeovers and buffers."
 ---

@@ -1,4 +1,5 @@
 ---
+referenceForm: authored
 title: Programming as Theory Building
 description: Paper on how programmers understand and adapt a program.
 ---
