@@ -3,6 +3,18 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { guideSite, legacyRedirects } from '../src/lib/navigation.mjs';
+import { glossaryProblems, glossarySharedText } from '../src/lib/glossary.mjs';
+import { readDocument } from '../src/lib/markdown-document.mjs';
+
+const source = readDocument(readFileSync(join(process.cwd(), 'src/content/docs/glossary.md'), 'utf8')).body;
+const structureProblems = glossaryProblems(source);
+const privateFlag = process.argv.indexOf('--private');
+if (privateFlag !== -1) {
+  const privatePath = process.argv[privateFlag + 1];
+  if (!privatePath) throw new Error('Pass the private glossary note path after --private.');
+  const privateBody = readDocument(readFileSync(privatePath, 'utf8')).body;
+  if (glossarySharedText(source) !== glossarySharedText(privateBody)) structureProblems.push('Public and private glossary words/order differ; align both editions, retaining their own link targets.');
+}
 
 const dist = join(process.cwd(), 'dist');
 const origin = new URL(guideSite).origin;
@@ -21,7 +33,7 @@ if (!page) {
 
 const article = page.match(/<article\b[\s\S]*?<\/article>/)?.[0] ?? '';
 const links = [...article.matchAll(/ href="([^"]+)"/g)];
-const problems = new Set();
+const problems = new Set(structureProblems);
 if (!links.length) problems.add('check found no links inside <article>.');
 for (const [, href] of links) {
   const url = new URL(href.replaceAll('&amp;', '&'), new URL(glossaryHref, guideSite));

@@ -1,6 +1,6 @@
 import { syncPrompts } from './sync-prompts.mjs';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { cataloguePreview, entryExcerpt, categoryEntryHref } from '../src/lib/catalogue.mjs';
+import { cataloguePreview, entryExcerpt, categoryEntryHref, catalogueEntryProblems } from '../src/lib/catalogue.mjs';
 import { categoryGroups, guideSite, legacyRedirects } from '../src/lib/navigation.mjs';
 
 syncPrompts({ check: process.argv.includes('--check') || process.argv.includes('--check-breadcrumbs') });
@@ -47,6 +47,8 @@ const catalogue = sections.map((slug) => {
   const { frontmatter: meta, body } = splitPage(read(slug));
   const title = meta.match(/^title: (.+)$/m)?.[1].replace(/^"|"$/g, '');
   if (!title) throw new Error(`Missing title for ${slug}`);
+  const problems = catalogueEntryProblems(body);
+  if (problems.length) throw new Error(`${slug}/index.md:\n${problems.join('\n')}`);
   localEntries(body, `/${slug}/`);
   const { entries, hasMore } = cataloguePreview(body);
   const preview = (slug === 'skills' ? entries.map(entryExcerpt) : entries).join('\n');

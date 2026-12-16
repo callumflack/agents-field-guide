@@ -14,6 +14,19 @@ export function catalogueEntries(body) {
     .filter((line) => line.startsWith('- '));
 }
 
+export function catalogueEntryProblems(body) {
+  return catalogueEntries(body).flatMap(entry => {
+    const match = entry.match(/^- \[([^\]\n]+)\]\(([^\s)]+)\)([.!?]?)(?:\s+(.+))?$/);
+    if (!match || /[`*<>]/.test(match[1])) {
+      return [`${entry}: use a plain linked title: - [Title](url). Description.`];
+    }
+    if (!match[3] && !/[.!?]$/.test(match[1])) {
+      return [`${entry}: add a full stop after the title link.`];
+    }
+    return match[4] ? [] : [`${entry}: add a literal description after the title.`];
+  });
+}
+
 export function cataloguePageHrefs(body) {
   return catalogueEntries(body).flatMap((line) => {
     const href = line.match(/^- \[[^\]]+\]\((\/(?!\/)[^)#]+)\)/)?.[1];

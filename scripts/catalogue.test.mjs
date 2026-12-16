@@ -1,6 +1,18 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cataloguePreview, entryExcerpt, categoryEntryHref } from '../src/lib/catalogue.mjs';
+import { cataloguePreview, entryExcerpt, categoryEntryHref, catalogueEntryProblems } from '../src/lib/catalogue.mjs';
+
+test('catalogue titles reject added weight, code formatting and missing descriptions', () => {
+  for (const entry of [
+    '- [`Choose oracle`](https://example.com). Description.',
+    '- [**Choose oracle**](https://example.com). Description.',
+    '- **[Choose oracle](https://example.com)**. Description.',
+    '- [Choose oracle](https://example.com) Description.',
+    '- [Choose oracle](https://example.com).',
+  ]) assert.ok(catalogueEntryProblems(entry).length, entry);
+  assert.deepEqual(catalogueEntryProblems('- [Choose oracle](https://example.com). Description.\n- [Could a human do it?](/prompt/) Description.'), []);
+  assert.deepEqual(catalogueEntryProblems('<!--\n- **Old example**\n-->\n- [Title](/page/). Description.'), []);
+});
 
 test('category URLs follow their category even when a root page has the right breadcrumb', () => {
   assert.throws(() => categoryEntryHref('/references/', '/production-leveling/'), /nested under \/references\//);
