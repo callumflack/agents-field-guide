@@ -23,9 +23,9 @@ import { Badge } from "@/components/ui/badge";
 import type { DocsPageProps } from "@cloudflare/nimbus-docs/types";
 import { getVersionStatus, getVersionAlternates, withBase } from "@cloudflare/nimbus-docs/runtime";
 
-type Props = DocsPageProps & { audience?: "human"; articleClass?: string };
+type Props = DocsPageProps & { audience?: "human"; isGlossary: boolean };
 
-const { title, description, sidebar, headings, breadcrumbs, prevNext, mode = "doc", banner, head = [], searchable, noindex, markdownUrl, socialImage, lastUpdated, editUrl, draft, audience, collection, entryId, articleClass } = Astro.props;
+const { title, description, sidebar, headings, breadcrumbs, prevNext, mode = "doc", banner, head = [], searchable, noindex, markdownUrl, socialImage, lastUpdated, editUrl, draft, audience, collection, entryId, isGlossary } = Astro.props;
 
 // `searchable` derives from `noindex` when omitted: a non-crawlable page is
 // by default not in the site search either. Explicit `searchable: true`
@@ -83,7 +83,6 @@ const showFilter = countLinks(sidebar) >= 12;
 const hasMobileToc = headings !== false && headings.length > 0;
 const hasHeader = Astro.slots.has("header");
 const hasSidebar = Astro.slots.has("sidebar");
-const hasMarginStart = Astro.slots.has("margin-start");
 const hasPageTitle = Astro.slots.has("page-title");
 const hasContentFooter = Astro.slots.has("content-footer");
 const hasPagination = Astro.slots.has("pagination");
@@ -193,7 +192,7 @@ const hasPagination = Astro.slots.has("pagination");
           )}
 
           <main id="main-content" tabindex="-1" transition:name="nb-content" class="flex-1 min-w-0">
-            {hasMarginStart ? (
+            {isGlossary ? (
               <div class="nb-margin-layout pt-6 pb-12" {...pagefindAttrs}>
                 {pagefindDeprecated && <span hidden data-pagefind-filter="status:deprecated"></span>}
                 <div class="nb-margin-header px-4 md:px-6">
@@ -246,7 +245,7 @@ const hasPagination = Astro.slots.has("pagination");
                   <slot name="margin-start" />
                 </div>
                 <div class="nb-margin-body px-4 md:px-6">
-                  <article class:list={["docs-content max-w-none", articleClass]}>
+                  <article class="docs-content max-w-none glossary-content">
                     <slot />
                   </article>
                   {hasContentFooter ? (
@@ -315,7 +314,7 @@ const hasPagination = Astro.slots.has("pagination");
                       {!description && !markdownUrl && audience !== "human" && <div class="mb-4" />}
                     </Fragment>
                   )}
-                  <article class:list={["docs-content max-w-none", articleClass]}>
+                  <article class="docs-content max-w-none">
                     <slot />
                   </article>
                   {hasContentFooter ? (

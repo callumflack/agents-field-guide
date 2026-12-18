@@ -13,6 +13,22 @@ description: "Every prompt in the guide, with its source and individual page lin
 
 <header class="prompt-entry-header">
 
+### [Make text more legible and scannable](/prompts/make-text-more-legible-and-scannable/)
+
+Change the formatting without changing the words. <span class="prompt-source">[Nate Berkopec](https://x.com/nateberkopec/status/2133731523572736326)</span>
+
+</header>
+
+```text
+make this more legible and scannable, according to nielsen norman guidelines. Format only, do not add remove or paraphrase.
+```
+
+</section>
+
+<section class="prompt-entry">
+
+<header class="prompt-entry-header">
+
 ### [Five checks before non-trivial work](/prompts/five-checks-before-non-trivial-work/)
 
 Run them in your head in 5 seconds. <span class="prompt-source">[Field Guide](https://afg.callum.website/prompts/five-checks-before-non-trivial-work/)</span>

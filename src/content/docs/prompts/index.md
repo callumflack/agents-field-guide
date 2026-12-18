@@ -7,6 +7,7 @@ description: "A glossary of prompts you can copy and reuse."
 
 ## Working with agents
 
+- [Make text more legible and scannable](/prompts/make-text-more-legible-and-scannable/). Change the formatting without changing the words.
 - [Five checks before non-trivial work](/prompts/five-checks-before-non-trivial-work/). Run them in your head in 5 seconds.
 - [Say the right words — Georgios Konstantopoulos](/prompts/say-the-right-words/). “Say the right words” and “Do the simple thing” excerpts.
 - [Ask for proof of work instead of a summary](/prompts/ask-for-proof-of-work/). Ask a worker for evidence you can inspect.

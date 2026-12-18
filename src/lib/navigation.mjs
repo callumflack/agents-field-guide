@@ -27,6 +27,7 @@ export const guideNavigation = [
     "items": [
       "prompts/all",
       "prompts/research-widely-think-independently",
+      "prompts/make-text-more-legible-and-scannable",
       "prompts/five-checks-before-non-trivial-work",
       "prompts/say-the-right-words",
       "prompts/ask-for-proof-of-work",

@@ -1,6 +1,6 @@
 // Every glossary link must reach a built page and, when it names one, a heading.
 // Whether the linked page still teaches the term needs a reader; see docs/writing-guide.md#glossary.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { guideSite, legacyRedirects } from '../src/lib/navigation.mjs';
 import { glossaryProblems, glossarySharedText } from '../src/lib/glossary.mjs';
@@ -34,6 +34,13 @@ if (!page) {
 const article = page.match(/<article\b[\s\S]*?<\/article>/)?.[0] ?? '';
 const links = [...article.matchAll(/ href="([^"]+)"/g)];
 const problems = new Set(structureProblems);
+for (const file of globSync('**/index.html', { cwd: dist })) {
+  const html = readFileSync(join(dist, file), 'utf8');
+  const hasMarginLayout = /<div class="nb-margin-layout\b/.test(html);
+  if (hasMarginLayout !== (file === 'glossary/index.html')) {
+    problems.add(`${file}: reserve the alphabet map layout for the glossary so other pages keep their header divider and spacing.`);
+  }
+}
 if (!links.length) problems.add('check found no links inside <article>.');
 for (const [, href] of links) {
   const url = new URL(href.replaceAll('&amp;', '&'), new URL(glossaryHref, guideSite));

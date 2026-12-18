@@ -1,4 +1,14 @@
 {
+  "make-text-more-legible-and-scannable": {
+    "description": "Change the formatting without changing the words.",
+    "author": "Nate Berkopec",
+    "source": "https://x.com/nateberkopec/status/2133731523572736326",
+    "prompts": [
+      {
+        "block": 1
+      }
+    ]
+  },
   "five-checks-before-non-trivial-work": {
     "description": "Run them in your head in 5 seconds.",
     "author": "Field Guide",

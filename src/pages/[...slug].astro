@@ -71,9 +71,9 @@ const isGlossary = currentSlug === "/glossary";
   audience={entry.data.audience}
   collection={entry.collection}
   entryId={entry.id}
-  articleClass={isGlossary ? "glossary-content" : undefined}
+  isGlossary={isGlossary}
 >
-  {isGlossary && <GlossaryMap slot="margin-start" headings={headings} />}
+  <GlossaryMap slot="margin-start" headings={headings} />
   {currentSlug === "/" && (
     <section class="mt-7 mb-3 grid gap-3" aria-labelledby="guide-search-heading">
       <h2 id="guide-search-heading">What are you trying to do?</h2>
